@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tetris Game</title>
+  <link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+  <div id="game-container">
+    <div id="start-screen">
+      <h1>TETRIS</h1>
+      <div class="start-content">
+        <p>Classic block-stacking puzzle game</p>
+        <button id="start-button">START GAME</button>
+        <div class="controls-info">
+          <h3>Controls</h3>
+          <ul>
+            <li><span class="key">Arrow Keys</span> or <span class="key">WASD</span> - Move</li>
+            <li><span class="key">Up</span> or <span class="key">X</span> - Rotate Clockwise</li>
+            <li><span class="key">Z</span> - Rotate Counter-Clockwise</li>
+            <li><span class="key">Space</span> - Hard Drop</li>
+            <li><span class="key">C</span> or <span class="key">Shift</span> - Hold Piece</li>
+            <li><span class="key">P</span> or <span class="key">Esc</span> - Pause</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <canvas id="game-canvas"></canvas>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

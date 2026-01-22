@@ -1,0 +1,171 @@
+/* Tetris Game Styles */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(135deg, #0a0a1a 0%, #1a1a3a 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow: hidden;
+}
+
+#game-container {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  height: 100vh;
+  max-height: 750px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#game-canvas {
+  display: block;
+  background: #0a0a1a;
+}
+
+/* Start Screen Overlay */
+#start-screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(10, 10, 26, 0.98) 0%, rgba(26, 26, 58, 0.98) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+#start-screen h1 {
+  font-size: 72px;
+  font-weight: bold;
+  color: #fff;
+  text-shadow:
+    0 0 10px #00f0f0,
+    0 0 20px #00f0f0,
+    0 0 40px #00f0f0;
+  letter-spacing: 15px;
+  margin-bottom: 30px;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    text-shadow:
+      0 0 10px #00f0f0,
+      0 0 20px #00f0f0,
+      0 0 40px #00f0f0;
+  }
+  to {
+    text-shadow:
+      0 0 15px #a000f0,
+      0 0 30px #a000f0,
+      0 0 60px #a000f0;
+  }
+}
+
+.start-content {
+  text-align: center;
+}
+
+.start-content p {
+  color: #888;
+  font-size: 18px;
+  margin-bottom: 30px;
+}
+
+#start-button {
+  background: linear-gradient(135deg, #00f0f0 0%, #a000f0 100%);
+  border: none;
+  color: #fff;
+  font-size: 24px;
+  font-weight: bold;
+  padding: 15px 50px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
+
+#start-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 30px rgba(160, 0, 240, 0.5);
+}
+
+#start-button:active {
+  transform: scale(0.98);
+}
+
+.controls-info {
+  margin-top: 40px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  max-width: 400px;
+}
+
+.controls-info h3 {
+  color: #fff;
+  margin-bottom: 15px;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.controls-info ul {
+  list-style: none;
+  text-align: left;
+}
+
+.controls-info li {
+  color: #aaa;
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.controls-info .key {
+  background: #2a2a4e;
+  color: #fff;
+  padding: 3px 8px;
+  border-radius: 3px;
+  font-family: monospace;
+  font-size: 12px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  #start-screen h1 {
+    font-size: 48px;
+    letter-spacing: 8px;
+  }
+
+  #start-button {
+    font-size: 18px;
+    padding: 12px 35px;
+  }
+
+  .controls-info {
+    padding: 15px;
+    margin: 20px;
+  }
+}
+
+/* Game canvas styles handled by renderer */
