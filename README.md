@@ -134,8 +134,47 @@ See [DOCUMENTATION.md](./DOCUMENTATION.md) for the full technical deep-dive.
 npm run dev        # Development server
 npm run build      # Production build
 npm run preview    # Preview production build
-npm run test       # Run tests (watch mode)
-npm run test:run   # Run tests (single run)
+npm run test       # Unit tests (watch mode)
+npm run test:run   # Unit tests (single run)
+npm run test:e2e   # E2E tests with Playwright
+npm run test:all   # Run all tests
+```
+
+---
+
+## Testing
+
+The project has comprehensive test coverage with both unit and E2E tests.
+
+### Unit Tests (Vitest)
+
+133 tests covering core game logic:
+
+| Module | Tests | Coverage |
+|--------|-------|----------|
+| `Scorer` | 23 | Scoring, combos, levels, drop intervals |
+| `Tetromino` | 30 | Shapes, rotation, wall kicks, 7-bag randomizer |
+| `Board` | 32 | Grid, collision, line clearing, game over |
+| `GameEngine` | 48 | State machine, movement, controls, events |
+
+```bash
+npm run test       # Watch mode
+npm run test:run   # Single run
+```
+
+### E2E Tests (Playwright)
+
+26 tests covering user flows:
+
+- **Start Screen** — Title, buttons, provider status
+- **Configuration** — LLM settings, TTS settings, localStorage persistence
+- **Game Controls** — Arrow keys, WASD, rotation, hold, pause
+- **Game Flow** — Start, play, game over, restart
+- **Responsive Design** — Mobile and tablet viewports
+
+```bash
+npm run test:e2e      # Run E2E tests
+npm run test:e2e:ui   # Interactive UI mode
 ```
 
 ---
@@ -167,6 +206,8 @@ Commentary settings are saved in localStorage and configurable via the start scr
 - **Web Audio API** — Procedural sound generation
 - **Web Speech API** — Text-to-speech output
 - **Ollama / Anthropic** — LLM commentary generation
+- **Vitest** — Unit testing with jsdom
+- **Playwright** — E2E browser testing
 
 ---
 
