@@ -88,7 +88,132 @@ body {
 .start-content p {
   color: #888;
   font-size: 18px;
-  margin-bottom: 30px;
+  margin-bottom: 15px;
+}
+
+.start-content .feature-highlight {
+  color: #a000f0;
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+/* API Configuration Styles */
+.api-config {
+  margin-bottom: 25px;
+  max-width: 400px;
+  width: 100%;
+}
+
+.api-config details {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.api-config summary {
+  color: #888;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.api-config summary:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.api-config-content {
+  padding: 15px 20px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.api-info {
+  font-size: 12px !important;
+  color: #666 !important;
+  margin-bottom: 12px !important;
+  text-align: left;
+}
+
+.api-input-group {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.api-input-group input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #2a2a4e;
+  border-radius: 5px;
+  background: #1a1a2e;
+  color: #fff;
+  font-size: 14px;
+  font-family: monospace;
+}
+
+.api-input-group input:focus {
+  outline: none;
+  border-color: #a000f0;
+}
+
+.api-input-group input::placeholder {
+  color: #444;
+}
+
+.api-input-group button {
+  padding: 10px 20px;
+  background: #2a2a4e;
+  border: none;
+  border-radius: 5px;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.api-input-group button:hover {
+  background: #3a3a6e;
+}
+
+.api-status {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 12px;
+  text-align: left;
+}
+
+.api-status.success {
+  color: #00f0f0;
+}
+
+.api-status.warning {
+  color: #f0a000;
+}
+
+.api-status.error {
+  color: #f00000;
+}
+
+.commentary-toggle-group {
+  margin-top: 10px;
+}
+
+.toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #aaa;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.toggle-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #a000f0;
+  cursor: pointer;
 }
 
 #start-button {

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tetris Game</title>
+  <title>Tetris Game - with AI Commentary</title>
   <link rel="stylesheet" href="/src/styles.css">
 </head>
 <body>
@@ -12,7 +12,37 @@
       <h1>TETRIS</h1>
       <div class="start-content">
         <p>Classic block-stacking puzzle game</p>
+        <p class="feature-highlight">Now with AI trash-talk commentary!</p>
+
+        <!-- API Key Configuration -->
+        <div class="api-config">
+          <details>
+            <summary>AI Commentary Settings</summary>
+            <div class="api-config-content">
+              <p class="api-info">Enter your Anthropic API key for AI-generated commentary, or leave empty for pre-written responses.</p>
+              <div class="api-input-group">
+                <input
+                  type="password"
+                  id="api-key-input"
+                  placeholder="sk-ant-api..."
+                  autocomplete="off"
+                />
+                <button id="save-api-key">Save</button>
+              </div>
+              <span id="api-status" class="api-status"></span>
+
+              <div class="commentary-toggle-group">
+                <label class="toggle-label">
+                  <input type="checkbox" id="commentary-toggle" checked />
+                  <span>Enable voice commentary</span>
+                </label>
+              </div>
+            </div>
+          </details>
+        </div>
+
         <button id="start-button">START GAME</button>
+
         <div class="controls-info">
           <h3>Controls</h3>
           <ul>
