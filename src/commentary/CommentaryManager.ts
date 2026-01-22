@@ -1,7 +1,8 @@
 // Commentary Manager - Coordinates commentary generation and TTS playback
 // Handles rate limiting and prioritization of comments
+// Supports Chatterbox TTS (voice cloning) with Web Speech API fallback
 
-import { TTSEngine } from './TTSEngine';
+import { UnifiedTTSEngine, TTSProvider } from './UnifiedTTSEngine';
 import { CommentaryEngine, MoveType, GameContext } from './CommentaryEngine';
 import { GameEvent } from '../core/GameEngine';
 
@@ -12,6 +13,9 @@ export interface CommentaryManagerConfig {
   ollamaEndpoint: string;
   ollamaModel: string;
   anthropicApiKey: string;
+  ttsProvider: TTSProvider;
+  chatterboxServerUrl: string;
+  voiceReferenceAudio: string;
   ttsRate: number;
   ttsVolume: number;
 }
@@ -23,6 +27,9 @@ const DEFAULT_CONFIG: CommentaryManagerConfig = {
   ollamaEndpoint: 'http://localhost:11434',
   ollamaModel: 'qwen2.5:latest',
   anthropicApiKey: '',
+  ttsProvider: 'auto',      // Auto-detect: prefer Chatterbox, fallback to Web Speech
+  chatterboxServerUrl: 'http://localhost:8000',
+  voiceReferenceAudio: '/src/audio/voice.mp3',
   ttsRate: 1.1,
   ttsVolume: 0.8,
 };
@@ -43,7 +50,7 @@ const EVENT_PRIORITY: Record<MoveType, number> = {
 };
 
 export class CommentaryManager {
-  private tts: TTSEngine;
+  private tts: UnifiedTTSEngine;
   private commentary: CommentaryEngine;
   private config: CommentaryManagerConfig;
   private lastCommentTime: number = 0;
@@ -59,8 +66,19 @@ export class CommentaryManager {
   constructor(config: Partial<CommentaryManagerConfig> = {}) {
     this.config = { ...DEFAULT_CONFIG, ...config };
 
-    this.tts = new TTSEngine({
-      rate: this.config.ttsRate,
+    // Initialize unified TTS engine with Chatterbox + Web Speech fallback
+    this.tts = new UnifiedTTSEngine({
+      provider: this.config.ttsProvider,
+      chatterbox: {
+        serverUrl: this.config.chatterboxServerUrl,
+        referenceAudioPath: this.config.voiceReferenceAudio,
+        volume: this.config.ttsVolume,
+        useTurbo: true,
+      },
+      webSpeech: {
+        rate: this.config.ttsRate,
+        volume: this.config.ttsVolume,
+      },
       volume: this.config.ttsVolume,
     });
 
@@ -230,7 +248,7 @@ export class CommentaryManager {
     return this.tts.isAvailable();
   }
 
-  // Get available TTS voices for settings
+  // Get available TTS voices for settings (Web Speech only)
   public getAvailableVoices(): SpeechSynthesisVoice[] {
     return this.tts.getAvailableVoices();
   }
@@ -240,7 +258,34 @@ export class CommentaryManager {
   }
 
   public setTTSConfig(rate: number, volume: number): void {
-    this.tts.setConfig({ rate, volume });
+    this.tts.setWebSpeechConfig({ rate, volume });
+    this.tts.setVolume(volume);
+  }
+
+  // Chatterbox TTS configuration
+  public setTTSProvider(provider: TTSProvider): void {
+    this.config.ttsProvider = provider;
+    this.tts.setProvider(provider);
+  }
+
+  public setChatterboxConfig(serverUrl: string, referenceAudio?: string): void {
+    this.config.chatterboxServerUrl = serverUrl;
+    if (referenceAudio) {
+      this.config.voiceReferenceAudio = referenceAudio;
+    }
+    this.tts.setChatterboxConfig({
+      serverUrl,
+      referenceAudioPath: referenceAudio || this.config.voiceReferenceAudio,
+    });
+  }
+
+  public async getTTSProviderStatus(): Promise<{
+    chatterbox: boolean;
+    webSpeech: boolean;
+    active: TTSProvider | null;
+    configured: TTSProvider;
+  }> {
+    return this.tts.getProviderStatus();
   }
 }
 

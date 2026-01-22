@@ -21,6 +21,13 @@ A browser-based Tetris game that roasts your gameplay in real-time using AI-powe
 | **Ollama** | Local | Qwen2.5 | Free, private, requires install |
 | **Anthropic** | Cloud | Claude Haiku | API key required |
 
+### Voice Provider Support
+
+| Provider | Type | Feature | Setup |
+|----------|------|---------|-------|
+| **Chatterbox** | Local | Voice Cloning | Clones voice from `src/audio/voice.mp3` |
+| **Web Speech** | Browser | Standard TTS | No setup required |
+
 The game auto-detects available providers and falls back gracefully.
 
 ---
@@ -46,7 +53,23 @@ ollama pull qwen2.5
 ollama serve
 ```
 
-The game will automatically detect Ollama and use it for commentary.
+### Optional: Voice Cloning with Chatterbox
+
+For custom voice commentary using voice cloning:
+
+```bash
+# Clone and install Chatterbox TTS Server
+git clone https://github.com/devnen/Chatterbox-TTS-Server.git
+cd Chatterbox-TTS-Server
+pip install -r requirements.txt
+
+# Start the server (runs on port 8000)
+python server.py
+```
+
+The game will use `src/audio/voice.mp3` as the reference audio for voice cloning. Replace this file with any voice sample you want to clone.
+
+The game will automatically detect both Ollama (for LLM) and Chatterbox (for TTS) and use them for commentary.
 
 ---
 
@@ -121,9 +144,17 @@ npm run test:run   # Run tests (single run)
 
 Commentary settings are saved in localStorage and configurable via the start screen:
 
+**LLM Providers (Commentary Generation):**
 - **Provider Selection** — Auto / Ollama / Anthropic
 - **Ollama Endpoint** — Custom server URL
 - **Anthropic API Key** — For cloud fallback
+
+**Voice Providers (Text-to-Speech):**
+- **TTS Provider** — Auto / Chatterbox / Web Speech
+- **Chatterbox URL** — Local server URL (default: `http://localhost:8000`)
+- **Voice Reference** — Uses `src/audio/voice.mp3` for cloning
+
+**General:**
 - **Voice Toggle** — Enable/disable TTS
 
 ---

@@ -63,6 +63,29 @@
                 </div>
               </div>
 
+              <!-- Chatterbox TTS Configuration (Voice Cloning) -->
+              <div class="config-section chatterbox-config">
+                <div class="config-header">
+                  <span class="config-title">Chatterbox TTS (Voice Cloning)</span>
+                  <span id="chatterbox-status" class="status-indicator">Checking...</span>
+                </div>
+                <p class="config-info">Clones voice from <code>src/audio/voice.mp3</code></p>
+                <div class="config-row">
+                  <input type="text" id="chatterbox-url" placeholder="http://localhost:8000" />
+                  <button id="save-chatterbox">Save</button>
+                </div>
+              </div>
+
+              <!-- TTS Provider Selection -->
+              <div class="config-section">
+                <label for="tts-provider-select">Voice Provider:</label>
+                <select id="tts-provider-select">
+                  <option value="auto">Auto (prefer Chatterbox)</option>
+                  <option value="chatterbox">Chatterbox (Voice Clone)</option>
+                  <option value="webspeech">Browser TTS</option>
+                </select>
+              </div>
+
               <!-- Commentary Toggle -->
               <div class="config-section">
                 <label class="toggle-label">

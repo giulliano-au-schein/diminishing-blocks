@@ -65,10 +65,20 @@ class TetrisGame {
     const ollamaModel = localStorage.getItem('ollama_model') || 'qwen2.5:latest';
     this.commentary.setOllamaConfig(ollamaEndpoint, ollamaModel);
 
-    // Load preferred provider
+    // Load preferred LLM provider
     const provider = localStorage.getItem('llm_provider') as 'ollama' | 'anthropic' | 'auto' | null;
     if (provider) {
       this.commentary.setProvider(provider);
+    }
+
+    // Load Chatterbox TTS config
+    const chatterboxUrl = localStorage.getItem('chatterbox_url') || 'http://localhost:8000';
+    this.commentary.setChatterboxConfig(chatterboxUrl);
+
+    // Load TTS provider preference
+    const ttsProvider = localStorage.getItem('tts_provider') as 'chatterbox' | 'webspeech' | 'auto' | null;
+    if (ttsProvider) {
+      this.commentary.setTTSProvider(ttsProvider);
     }
   }
 
@@ -76,6 +86,7 @@ class TetrisGame {
     const statusEl = document.getElementById('provider-status');
     const ollamaStatusEl = document.getElementById('ollama-status');
     const anthropicStatusEl = document.getElementById('anthropic-status');
+    const chatterboxStatusEl = document.getElementById('chatterbox-status');
 
     if (!statusEl) return;
 
@@ -83,30 +94,47 @@ class TetrisGame {
     statusEl.className = 'provider-status checking';
 
     try {
-      const status = await this.commentary.getProviderStatus();
+      const llmStatus = await this.commentary.getProviderStatus();
+      const ttsStatus = await this.commentary.getTTSProviderStatus();
 
-      // Update individual provider status indicators
+      // Update LLM provider status indicators
       if (ollamaStatusEl) {
-        ollamaStatusEl.textContent = status.ollama ? 'Connected' : 'Not available';
-        ollamaStatusEl.className = `status-indicator ${status.ollama ? 'connected' : 'disconnected'}`;
+        ollamaStatusEl.textContent = llmStatus.ollama ? 'Connected' : 'Not available';
+        ollamaStatusEl.className = `status-indicator ${llmStatus.ollama ? 'connected' : 'disconnected'}`;
       }
 
       if (anthropicStatusEl) {
-        anthropicStatusEl.textContent = status.anthropic ? 'API key set' : 'No API key';
-        anthropicStatusEl.className = `status-indicator ${status.anthropic ? 'connected' : 'disconnected'}`;
+        anthropicStatusEl.textContent = llmStatus.anthropic ? 'API key set' : 'No API key';
+        anthropicStatusEl.className = `status-indicator ${llmStatus.anthropic ? 'connected' : 'disconnected'}`;
       }
 
-      // Update main status
-      if (status.active === 'ollama') {
-        statusEl.textContent = 'Using Qwen2.5 (Local via Ollama)';
-        statusEl.className = 'provider-status active-local';
-      } else if (status.active === 'anthropic') {
-        statusEl.textContent = 'Using Claude (Anthropic Cloud)';
-        statusEl.className = 'provider-status active-cloud';
-      } else {
-        statusEl.textContent = 'Using fallback responses (no LLM connected)';
-        statusEl.className = 'provider-status fallback';
+      // Update TTS provider status
+      if (chatterboxStatusEl) {
+        chatterboxStatusEl.textContent = ttsStatus.chatterbox ? 'Voice cloning ready' : 'Not available';
+        chatterboxStatusEl.className = `status-indicator ${ttsStatus.chatterbox ? 'connected' : 'disconnected'}`;
       }
+
+      // Build status message showing both LLM and TTS
+      let llmText = '';
+      if (llmStatus.active === 'ollama') {
+        llmText = 'LLM: Qwen2.5 (Local)';
+      } else if (llmStatus.active === 'anthropic') {
+        llmText = 'LLM: Claude (Cloud)';
+      } else {
+        llmText = 'LLM: Fallback responses';
+      }
+
+      let ttsText = '';
+      if (ttsStatus.active === 'chatterbox') {
+        ttsText = 'Voice: Cloned (Chatterbox)';
+      } else if (ttsStatus.active === 'webspeech') {
+        ttsText = 'Voice: Browser TTS';
+      } else {
+        ttsText = 'Voice: None';
+      }
+
+      statusEl.textContent = `${llmText} | ${ttsText}`;
+      statusEl.className = `provider-status ${llmStatus.active ? 'active-local' : 'fallback'}`;
     } catch (error) {
       statusEl.textContent = 'Error checking providers';
       statusEl.className = 'provider-status error';
@@ -184,6 +212,34 @@ class TetrisGame {
     const refreshBtn = document.getElementById('refresh-status');
     if (refreshBtn) {
       refreshBtn.addEventListener('click', () => {
+        this.updateProviderStatus();
+      });
+    }
+
+    // Chatterbox TTS configuration
+    const chatterboxUrlInput = document.getElementById('chatterbox-url') as HTMLInputElement;
+    const saveChatterboxBtn = document.getElementById('save-chatterbox');
+    const ttsProviderSelect = document.getElementById('tts-provider-select') as HTMLSelectElement;
+
+    if (chatterboxUrlInput && saveChatterboxBtn) {
+      chatterboxUrlInput.value = localStorage.getItem('chatterbox_url') || 'http://localhost:8000';
+
+      saveChatterboxBtn.addEventListener('click', () => {
+        const url = chatterboxUrlInput.value.trim();
+        localStorage.setItem('chatterbox_url', url);
+        this.commentary.setChatterboxConfig(url);
+        this.updateProviderStatus();
+      });
+    }
+
+    if (ttsProviderSelect) {
+      const savedTTSProvider = localStorage.getItem('tts_provider') || 'auto';
+      ttsProviderSelect.value = savedTTSProvider;
+
+      ttsProviderSelect.addEventListener('change', () => {
+        const provider = ttsProviderSelect.value as 'chatterbox' | 'webspeech' | 'auto';
+        localStorage.setItem('tts_provider', provider);
+        this.commentary.setTTSProvider(provider);
         this.updateProviderStatus();
       });
     }
