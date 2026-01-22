@@ -34,7 +34,14 @@ export class TTSEngine {
       const voices = this.synthesis.getVoices();
       if (voices.length > 0) {
         this.selectBestVoice(voices);
+        const wasReady = this.isReady;
         this.isReady = true;
+
+        // Process any queued speech now that voices are loaded
+        if (!wasReady && this.queue.length > 0) {
+          console.log('TTS: Voices loaded, processing queued speech');
+          this.processQueue();
+        }
       }
     };
 
@@ -84,20 +91,24 @@ export class TTSEngine {
   }
 
   public speak(text: string, priority: boolean = false): void {
-    if (!this.isReady) {
-      console.warn('TTS not ready yet');
-      return;
-    }
-
     if (priority) {
       // Cancel current speech and speak immediately
       this.synthesis.cancel();
       this.queue = [];
-      this.speakImmediate(text);
+      if (this.isReady) {
+        this.speakImmediate(text);
+      } else {
+        // Queue for when voices load
+        this.queue.push(text);
+        console.log('TTS: Queued priority speech until voices load');
+      }
     } else {
       // Add to queue
       this.queue.push(text);
-      this.processQueue();
+      if (this.isReady) {
+        this.processQueue();
+      }
+      // If not ready, processQueue will be called when voices load
     }
   }
 

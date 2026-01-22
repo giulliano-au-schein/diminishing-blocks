@@ -512,4 +512,82 @@ body {
   }
 }
 
+/* Loading Screen Styles */
+.loading-screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(10, 10, 26, 0.98) 0%, rgba(26, 26, 58, 0.98) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 20;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.loading-screen.hidden {
+  display: none;
+}
+
+.loading-content {
+  text-align: center;
+  max-width: 400px;
+  padding: 40px;
+}
+
+.loading-content h2 {
+  color: #fff;
+  font-size: 24px;
+  margin-bottom: 15px;
+  text-shadow: 0 0 10px rgba(240, 160, 0, 0.5);
+}
+
+.loading-content p {
+  color: #aaa;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.loading-bar-container {
+  width: 100%;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 20px 0;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.loading-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #f0a000 0%, #ff6b00 50%, #f0a000 100%);
+  background-size: 200% 100%;
+  border-radius: 10px;
+  transition: width 0.3s ease;
+  animation: shimmer 2s infinite linear;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+#loading-progress {
+  font-size: 28px !important;
+  font-weight: bold;
+  color: #f0a000 !important;
+  margin-top: 10px;
+}
+
+.loading-type {
+  font-size: 12px !important;
+  color: #666 !important;
+  font-family: monospace;
+  margin-top: 5px;
+}
+
 /* Game canvas styles handled by renderer */

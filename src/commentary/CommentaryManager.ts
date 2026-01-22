@@ -4,7 +4,10 @@
 
 import { UnifiedTTSEngine, TTSProvider } from './UnifiedTTSEngine';
 import { CommentaryEngine, MoveType, GameContext } from './CommentaryEngine';
+import type { ProgressCallback } from './CommentaryCache';
 import { GameEvent } from '../core/GameEngine';
+
+export type { ProgressCallback };
 
 export interface CommentaryManagerConfig {
   enabled: boolean;
@@ -286,6 +289,21 @@ export class CommentaryManager {
     configured: TTSProvider;
   }> {
     return this.tts.getProviderStatus();
+  }
+
+  // Pre-generate Trump-style commentary with progress callback
+  public async pregenerateCommentary(onProgress?: ProgressCallback): Promise<boolean> {
+    return this.commentary.pregenerateCommentary(onProgress);
+  }
+
+  // Check if commentary cache is ready
+  public isCacheReady(): boolean {
+    return this.commentary.isCacheReady();
+  }
+
+  // Check if currently generating commentary
+  public isGenerating(): boolean {
+    return this.commentary.isGenerating();
   }
 }
 

@@ -309,11 +309,82 @@ class TetrisGame {
       }
     });
 
-    // Start button
+    // Start button - now triggers pre-generation first
     const startButton = document.getElementById('start-button');
     if (startButton) {
-      startButton.addEventListener('click', () => this.start());
+      startButton.addEventListener('click', () => this.handleStartClick());
     }
+  }
+
+  private async handleStartClick(): Promise<void> {
+    const startScreen = document.getElementById('start-screen');
+    const loadingScreen = document.getElementById('loading-screen');
+    const loadingBar = document.getElementById('loading-bar');
+    const loadingProgress = document.getElementById('loading-progress');
+    const loadingStatus = document.getElementById('loading-status');
+    const loadingType = document.getElementById('loading-type');
+
+    // Check if LLM is available for pre-generation
+    const llmStatus = await this.commentary.getProviderStatus();
+    const hasLLM = llmStatus.active !== null;
+
+    if (!hasLLM) {
+      // No LLM available, start game immediately with fallback comments
+      console.log('No LLM available, using fallback comments');
+      this.start();
+      return;
+    }
+
+    // Show loading screen
+    if (startScreen) startScreen.style.display = 'none';
+    if (loadingScreen) loadingScreen.classList.remove('hidden');
+
+    // Trump-style loading messages
+    const loadingMessages = [
+      "Preparing the best words, believe me!",
+      "Making commentary great again!",
+      "Nobody generates comments like us!",
+      "Tremendous words incoming!",
+      "This will be huge, folks!",
+      "The best commentary, everyone says so!",
+    ];
+
+    let messageIndex = 0;
+    const messageInterval = setInterval(() => {
+      if (loadingStatus) {
+        loadingStatus.textContent = loadingMessages[messageIndex % loadingMessages.length];
+        messageIndex++;
+      }
+    }, 2000);
+
+    // Pre-generate commentary with progress updates
+    const success = await this.commentary.pregenerateCommentary((progress) => {
+      if (loadingBar) {
+        loadingBar.style.width = `${progress.percentage}%`;
+      }
+      if (loadingProgress) {
+        loadingProgress.textContent = `${progress.percentage}%`;
+      }
+      if (loadingType && progress.currentType) {
+        loadingType.textContent = `Generating: ${progress.currentType}`;
+      }
+    });
+
+    clearInterval(messageInterval);
+
+    if (success) {
+      if (loadingStatus) loadingStatus.textContent = "Commentary ready! Starting game...";
+      if (loadingType) loadingType.textContent = "Let's make Tetris great again!";
+    } else {
+      if (loadingStatus) loadingStatus.textContent = "Using fallback comments. Sad!";
+    }
+
+    // Brief pause to show completion
+    await new Promise(resolve => setTimeout(resolve, 500));
+
+    // Hide loading screen and start game
+    if (loadingScreen) loadingScreen.classList.add('hidden');
+    this.start();
   }
 
   private handleResize(): void {

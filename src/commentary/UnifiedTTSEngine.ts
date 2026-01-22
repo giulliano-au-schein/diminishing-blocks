@@ -66,9 +66,11 @@ export class UnifiedTTSEngine {
     if (chatterboxAvailable) {
       this.activeProvider = 'chatterbox';
       console.log('UnifiedTTS: Chatterbox server detected, using voice cloning');
-    } else if (this.webSpeechEngine.isAvailable()) {
+    } else if ('speechSynthesis' in window) {
+      // Web Speech API exists in browser - use it even if voices haven't loaded yet
+      // The TTSEngine will queue speech until voices are ready
       this.activeProvider = 'webspeech';
-      console.log('UnifiedTTS: Falling back to Web Speech API');
+      console.log('UnifiedTTS: Using Web Speech API');
     } else {
       this.activeProvider = null;
       console.warn('UnifiedTTS: No TTS provider available');

@@ -1,7 +1,10 @@
 // Commentary Engine - Generates snarky comments using LLM
 // Supports local (Ollama/Qwen2.5) and cloud (Anthropic) providers
+// Now with pre-generated Trump-style commentary cache
 
 import { LLMManager, COMMENTARY_SYSTEM_PROMPT } from './LLMProvider';
+import { CommentaryCache, ProgressCallback } from './CommentaryCache';
+export type { ProgressCallback } from './CommentaryCache';
 
 export type MoveType =
   | 'single'      // 1 line clear
@@ -120,6 +123,8 @@ const FALLBACK_COMMENTS: Record<MoveType, string[]> = {
 export class CommentaryEngine {
   private llmManager: LLMManager;
   private lastComments: Map<MoveType, string[]> = new Map();
+  private cache: CommentaryCache;
+  private useCache: boolean = false;
 
   constructor(config: Partial<CommentaryConfig> = {}) {
     this.llmManager = new LLMManager({
@@ -128,6 +133,35 @@ export class CommentaryEngine {
       ollamaModel: config.ollamaModel || 'qwen2.5:latest',
       anthropicApiKey: config.anthropicApiKey || '',
     });
+
+    // Initialize commentary cache for pre-generation
+    this.cache = new CommentaryCache(this.llmManager, 5);
+  }
+
+  // Pre-generate Trump-style commentary before game starts
+  public async pregenerateCommentary(onProgress?: ProgressCallback): Promise<boolean> {
+    console.log('Starting Trump-style commentary pre-generation...');
+    const success = await this.cache.pregenerate(onProgress);
+    if (success) {
+      this.useCache = true;
+      console.log('Commentary cache ready!', this.cache.getStats());
+    }
+    return success;
+  }
+
+  // Check if cache is ready
+  public isCacheReady(): boolean {
+    return this.cache.ready();
+  }
+
+  // Check if currently generating
+  public isGenerating(): boolean {
+    return this.cache.generating();
+  }
+
+  // Enable/disable cache usage
+  public setUseCache(useCache: boolean): void {
+    this.useCache = useCache;
   }
 
   // Configuration methods
@@ -149,7 +183,16 @@ export class CommentaryEngine {
 
   // Main generation method
   public async generateComment(moveType: MoveType, context: GameContext): Promise<string> {
-    // Try LLM generation
+    // Try cache first if enabled and ready
+    if (this.useCache && this.cache.ready()) {
+      const cachedComment = this.cache.getComment(moveType);
+      if (cachedComment) {
+        console.log(`Commentary [${moveType}] via Cache (Trump): "${cachedComment}"`);
+        return cachedComment;
+      }
+    }
+
+    // Try live LLM generation
     try {
       const userPrompt = this.buildPrompt(moveType, context);
       const response = await this.llmManager.generate(COMMENTARY_SYSTEM_PROMPT, userPrompt);
