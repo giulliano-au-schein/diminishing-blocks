@@ -216,6 +216,225 @@ body {
   cursor: pointer;
 }
 
+/* LLM Configuration Styles */
+.provider-status-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.provider-status {
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.provider-status.checking {
+  background: rgba(255, 255, 255, 0.1);
+  color: #888;
+}
+
+.provider-status.active-local {
+  background: rgba(0, 240, 0, 0.2);
+  color: #00f000;
+  border: 1px solid rgba(0, 240, 0, 0.3);
+}
+
+.provider-status.active-cloud {
+  background: rgba(0, 240, 240, 0.2);
+  color: #00f0f0;
+  border: 1px solid rgba(0, 240, 240, 0.3);
+}
+
+.provider-status.fallback {
+  background: rgba(240, 160, 0, 0.2);
+  color: #f0a000;
+  border: 1px solid rgba(240, 160, 0, 0.3);
+}
+
+.provider-status.error {
+  background: rgba(240, 0, 0, 0.2);
+  color: #f00000;
+}
+
+.refresh-btn {
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  border-radius: 4px;
+  color: #888;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.refresh-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.llm-config {
+  margin-bottom: 25px;
+  max-width: 450px;
+  width: 100%;
+}
+
+.llm-config details {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.llm-config summary {
+  color: #888;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.llm-config summary:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.llm-config-content {
+  padding: 15px 20px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.config-section {
+  margin-bottom: 15px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.config-section:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.config-section label {
+  display: block;
+  color: #888;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.config-section select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #2a2a4e;
+  border-radius: 5px;
+  background: #1a1a2e;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.config-section select:focus {
+  outline: none;
+  border-color: #a000f0;
+}
+
+.config-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.config-title {
+  color: #fff;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.status-indicator {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 10px;
+}
+
+.status-indicator.connected {
+  background: rgba(0, 240, 0, 0.2);
+  color: #00f000;
+}
+
+.status-indicator.disconnected {
+  background: rgba(255, 255, 255, 0.1);
+  color: #666;
+}
+
+.config-info {
+  font-size: 12px !important;
+  color: #666 !important;
+  margin-bottom: 10px !important;
+  text-align: left;
+}
+
+.config-info code {
+  background: rgba(160, 0, 240, 0.2);
+  color: #a000f0;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-family: monospace;
+  font-size: 11px;
+}
+
+.config-row {
+  display: flex;
+  gap: 8px;
+}
+
+.config-row input {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid #2a2a4e;
+  border-radius: 4px;
+  background: #1a1a2e;
+  color: #fff;
+  font-size: 13px;
+  font-family: monospace;
+}
+
+.config-row input:focus {
+  outline: none;
+  border-color: #a000f0;
+}
+
+.config-row input::placeholder {
+  color: #444;
+}
+
+.config-row button {
+  padding: 8px 16px;
+  background: #2a2a4e;
+  border: none;
+  border-radius: 4px;
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.config-row button:hover {
+  background: #3a3a6e;
+}
+
+.ollama-config .config-row input:first-child {
+  flex: 2;
+}
+
+.ollama-config .config-row input:nth-child(2) {
+  flex: 1;
+}
+
 #start-button {
   background: linear-gradient(135deg, #00f0f0 0%, #a000f0 100%);
   border: none;

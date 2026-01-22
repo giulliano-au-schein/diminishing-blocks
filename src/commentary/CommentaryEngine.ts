@@ -1,5 +1,7 @@
-// Commentary Engine - LLM integration for generating snarky comments
-// Uses Anthropic Claude API with fallback to pre-generated responses
+// Commentary Engine - Generates snarky comments using LLM
+// Supports local (Ollama/Qwen2.5) and cloud (Anthropic) providers
+
+import { LLMManager, COMMENTARY_SYSTEM_PROMPT } from './LLMProvider';
 
 export type MoveType =
   | 'single'      // 1 line clear
@@ -23,9 +25,10 @@ export interface GameContext {
 }
 
 export interface CommentaryConfig {
-  apiKey?: string;
-  useAI: boolean;
-  personality: 'snarky' | 'supportive' | 'unhinged';
+  provider: 'ollama' | 'anthropic' | 'auto';
+  ollamaEndpoint: string;
+  ollamaModel: string;
+  anthropicApiKey: string;
 }
 
 // Pre-generated fallback responses for each move type
@@ -114,97 +117,53 @@ const FALLBACK_COMMENTS: Record<MoveType, string[]> = {
   ],
 };
 
-const SYSTEM_PROMPT = `You are a snarky, witty AI commentator for a Tetris game. Your job is to make short, punchy comments about the player's moves.
-
-Rules:
-- Keep responses under 12 words
-- Be sarcastic and diminishing, but not mean-spirited
-- Reference the specific move type and context
-- Occasionally acknowledge good plays with backhanded compliments
-- Be funny and entertaining
-- No emojis
-- Vary your responses - don't repeat yourself
-
-Personality: Think of a sports commentator who's seen too many games and is slightly unimpressed by everything.`;
-
 export class CommentaryEngine {
-  private config: CommentaryConfig;
+  private llmManager: LLMManager;
   private lastComments: Map<MoveType, string[]> = new Map();
 
   constructor(config: Partial<CommentaryConfig> = {}) {
-    this.config = {
-      apiKey: config.apiKey || '',
-      useAI: config.useAI ?? true,
-      personality: config.personality || 'snarky',
-    };
+    this.llmManager = new LLMManager({
+      provider: config.provider || 'auto',
+      ollamaEndpoint: config.ollamaEndpoint || 'http://localhost:11434',
+      ollamaModel: config.ollamaModel || 'qwen2.5:latest',
+      anthropicApiKey: config.anthropicApiKey || '',
+    });
   }
 
-  public setApiKey(apiKey: string): void {
-    this.config.apiKey = apiKey;
+  // Configuration methods
+  public setProvider(provider: 'ollama' | 'anthropic' | 'auto'): void {
+    this.llmManager.setPreferredProvider(provider);
   }
 
+  public setOllamaConfig(endpoint: string, model: string): void {
+    this.llmManager.setOllamaConfig(endpoint, model);
+  }
+
+  public setAnthropicApiKey(apiKey: string): void {
+    this.llmManager.setAnthropicApiKey(apiKey);
+  }
+
+  public async getStatus() {
+    return this.llmManager.getStatus();
+  }
+
+  // Main generation method
   public async generateComment(moveType: MoveType, context: GameContext): Promise<string> {
-    // Try AI generation if enabled and API key is set
-    if (this.config.useAI && this.config.apiKey) {
-      try {
-        const aiComment = await this.generateAIComment(moveType, context);
-        if (aiComment) {
-          return aiComment;
-        }
-      } catch (error) {
-        console.warn('AI commentary failed, using fallback:', error);
+    // Try LLM generation
+    try {
+      const userPrompt = this.buildPrompt(moveType, context);
+      const response = await this.llmManager.generate(COMMENTARY_SYSTEM_PROMPT, userPrompt);
+
+      if (response?.text) {
+        console.log(`Commentary [${moveType}] via ${response.provider}: "${response.text}"`);
+        return response.text;
       }
+    } catch (error) {
+      console.warn('LLM commentary failed, using fallback:', error);
     }
 
     // Fallback to pre-generated responses
     return this.getFallbackComment(moveType);
-  }
-
-  private async generateAIComment(moveType: MoveType, context: GameContext): Promise<string | null> {
-    const userPrompt = this.buildPrompt(moveType, context);
-    const apiKey = this.config.apiKey;
-
-    if (!apiKey) {
-      return null;
-    }
-
-    try {
-      const response = await fetch('https://api.anthropic.com/v1/messages', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-api-key': apiKey,
-          'anthropic-version': '2023-06-01',
-          'anthropic-dangerous-direct-browser-access': 'true',
-        },
-        body: JSON.stringify({
-          model: 'claude-3-5-haiku-20241022',
-          max_tokens: 50,
-          system: SYSTEM_PROMPT,
-          messages: [
-            {
-              role: 'user',
-              content: userPrompt,
-            },
-          ],
-        }),
-      });
-
-      if (!response.ok) {
-        throw new Error(`API error: ${response.status}`);
-      }
-
-      const data = await response.json();
-      const text = data.content?.[0]?.text?.trim();
-
-      if (text) {
-        return text;
-      }
-    } catch (error) {
-      console.error('Anthropic API error:', error);
-    }
-
-    return null;
   }
 
   private buildPrompt(moveType: MoveType, context: GameContext): string {
@@ -250,14 +209,7 @@ Give a short snarky comment about this move.`;
     }
     this.lastComments.set(moveType, recentlyUsed);
 
+    console.log(`Commentary [${moveType}] via Fallback: "${comment}"`);
     return comment;
-  }
-
-  public setUseAI(useAI: boolean): void {
-    this.config.useAI = useAI;
-  }
-
-  public isAIEnabled(): boolean {
-    return this.config.useAI && !!this.config.apiKey;
   }
 }

@@ -30,17 +30,15 @@ class TetrisGame {
     this.renderer = new Renderer(this.canvas);
     this.inputHandler = new KeyboardHandler(this.engine);
 
-    // Initialize AI commentary system
+    // Initialize AI commentary system with auto-detection
     this.commentary = getCommentaryManager({
       enabled: true,
-      minInterval: 3500, // 3.5 seconds between comments
+      minInterval: 3500,
+      provider: 'auto', // Auto-detect: prefer Ollama, fallback to Anthropic
     });
 
-    // Load API key from localStorage if available
-    const savedApiKey = localStorage.getItem('anthropic_api_key');
-    if (savedApiKey) {
-      this.commentary.setApiKey(savedApiKey);
-    }
+    // Load saved configuration
+    this.loadSavedConfig();
 
     // Set up event listeners
     this.setupEventListeners();
@@ -48,43 +46,128 @@ class TetrisGame {
     // Initial resize
     this.handleResize();
 
-    // Set up API key input handler
-    this.setupApiKeyInput();
+    // Set up LLM configuration UI
+    this.setupLLMConfigUI();
+
+    // Check provider status on load
+    this.updateProviderStatus();
   }
 
-  private setupApiKeyInput(): void {
-    const apiKeyInput = document.getElementById('api-key-input') as HTMLInputElement;
-    const saveButton = document.getElementById('save-api-key');
-    const statusEl = document.getElementById('api-status');
+  private loadSavedConfig(): void {
+    // Load Anthropic API key
+    const savedApiKey = localStorage.getItem('anthropic_api_key');
+    if (savedApiKey) {
+      this.commentary.setAnthropicApiKey(savedApiKey);
+    }
 
-    if (saveButton && apiKeyInput) {
-      // Load saved key into input
+    // Load Ollama config
+    const ollamaEndpoint = localStorage.getItem('ollama_endpoint') || 'http://localhost:11434';
+    const ollamaModel = localStorage.getItem('ollama_model') || 'qwen2.5:latest';
+    this.commentary.setOllamaConfig(ollamaEndpoint, ollamaModel);
+
+    // Load preferred provider
+    const provider = localStorage.getItem('llm_provider') as 'ollama' | 'anthropic' | 'auto' | null;
+    if (provider) {
+      this.commentary.setProvider(provider);
+    }
+  }
+
+  private async updateProviderStatus(): Promise<void> {
+    const statusEl = document.getElementById('provider-status');
+    const ollamaStatusEl = document.getElementById('ollama-status');
+    const anthropicStatusEl = document.getElementById('anthropic-status');
+
+    if (!statusEl) return;
+
+    statusEl.textContent = 'Checking providers...';
+    statusEl.className = 'provider-status checking';
+
+    try {
+      const status = await this.commentary.getProviderStatus();
+
+      // Update individual provider status indicators
+      if (ollamaStatusEl) {
+        ollamaStatusEl.textContent = status.ollama ? 'Connected' : 'Not available';
+        ollamaStatusEl.className = `status-indicator ${status.ollama ? 'connected' : 'disconnected'}`;
+      }
+
+      if (anthropicStatusEl) {
+        anthropicStatusEl.textContent = status.anthropic ? 'API key set' : 'No API key';
+        anthropicStatusEl.className = `status-indicator ${status.anthropic ? 'connected' : 'disconnected'}`;
+      }
+
+      // Update main status
+      if (status.active === 'ollama') {
+        statusEl.textContent = 'Using Qwen2.5 (Local via Ollama)';
+        statusEl.className = 'provider-status active-local';
+      } else if (status.active === 'anthropic') {
+        statusEl.textContent = 'Using Claude (Anthropic Cloud)';
+        statusEl.className = 'provider-status active-cloud';
+      } else {
+        statusEl.textContent = 'Using fallback responses (no LLM connected)';
+        statusEl.className = 'provider-status fallback';
+      }
+    } catch (error) {
+      statusEl.textContent = 'Error checking providers';
+      statusEl.className = 'provider-status error';
+    }
+  }
+
+  private setupLLMConfigUI(): void {
+    // Provider selection
+    const providerSelect = document.getElementById('provider-select') as HTMLSelectElement;
+    if (providerSelect) {
+      const savedProvider = localStorage.getItem('llm_provider') || 'auto';
+      providerSelect.value = savedProvider;
+
+      providerSelect.addEventListener('change', () => {
+        const provider = providerSelect.value as 'ollama' | 'anthropic' | 'auto';
+        localStorage.setItem('llm_provider', provider);
+        this.commentary.setProvider(provider);
+        this.updateProviderStatus();
+      });
+    }
+
+    // Ollama endpoint configuration
+    const ollamaEndpointInput = document.getElementById('ollama-endpoint') as HTMLInputElement;
+    const ollamaModelInput = document.getElementById('ollama-model') as HTMLInputElement;
+    const saveOllamaBtn = document.getElementById('save-ollama');
+
+    if (ollamaEndpointInput && ollamaModelInput && saveOllamaBtn) {
+      ollamaEndpointInput.value = localStorage.getItem('ollama_endpoint') || 'http://localhost:11434';
+      ollamaModelInput.value = localStorage.getItem('ollama_model') || 'qwen2.5:latest';
+
+      saveOllamaBtn.addEventListener('click', () => {
+        const endpoint = ollamaEndpointInput.value.trim();
+        const model = ollamaModelInput.value.trim();
+
+        localStorage.setItem('ollama_endpoint', endpoint);
+        localStorage.setItem('ollama_model', model);
+        this.commentary.setOllamaConfig(endpoint, model);
+        this.updateProviderStatus();
+      });
+    }
+
+    // Anthropic API key configuration
+    const apiKeyInput = document.getElementById('api-key-input') as HTMLInputElement;
+    const saveApiKeyBtn = document.getElementById('save-api-key');
+
+    if (apiKeyInput && saveApiKeyBtn) {
       const savedKey = localStorage.getItem('anthropic_api_key');
       if (savedKey) {
         apiKeyInput.value = savedKey;
-        if (statusEl) {
-          statusEl.textContent = 'API key loaded';
-          statusEl.className = 'api-status success';
-        }
       }
 
-      saveButton.addEventListener('click', () => {
+      saveApiKeyBtn.addEventListener('click', () => {
         const apiKey = apiKeyInput.value.trim();
         if (apiKey) {
           localStorage.setItem('anthropic_api_key', apiKey);
-          this.commentary.setApiKey(apiKey);
-          if (statusEl) {
-            statusEl.textContent = 'API key saved! AI commentary enabled.';
-            statusEl.className = 'api-status success';
-          }
+          this.commentary.setAnthropicApiKey(apiKey);
         } else {
           localStorage.removeItem('anthropic_api_key');
-          this.commentary.setApiKey('');
-          if (statusEl) {
-            statusEl.textContent = 'Using fallback commentary (no API key)';
-            statusEl.className = 'api-status warning';
-          }
+          this.commentary.setAnthropicApiKey('');
         }
+        this.updateProviderStatus();
       });
     }
 
@@ -94,6 +177,14 @@ class TetrisGame {
       commentaryToggle.checked = true;
       commentaryToggle.addEventListener('change', () => {
         this.commentary.setEnabled(commentaryToggle.checked);
+      });
+    }
+
+    // Refresh status button
+    const refreshBtn = document.getElementById('refresh-status');
+    if (refreshBtn) {
+      refreshBtn.addEventListener('click', () => {
+        this.updateProviderStatus();
       });
     }
   }
@@ -119,20 +210,16 @@ class TetrisGame {
           this.renderer.triggerLineClear(completedLines);
           soundManager.playLineClear(event.lines);
           if (event.lines === 4) {
-            // Tetris! Big screen shake
             this.renderer.triggerScreenShake(8, 300);
           } else if (event.lines >= 2) {
-            // Multi-line clear
             this.renderer.triggerScreenShake(4, 150);
           }
-          // Trigger commentary for line clears
           this.commentary.handleGameEvent(event);
           break;
 
         case 'hardDrop':
           this.renderer.triggerScreenShake(3, 100);
           soundManager.playHardDrop();
-          // Trigger commentary for hard drops
           this.commentary.handleGameEvent(event);
           break;
 
@@ -142,21 +229,18 @@ class TetrisGame {
 
         case 'hold':
           soundManager.playHold();
-          // Trigger commentary for hold
           this.commentary.handleGameEvent(event);
           break;
 
         case 'gameOver':
           console.log(`Game Over! Final Score: ${event.finalScore}`);
           soundManager.playGameOver();
-          // Always comment on game over
           this.commentary.handleGameEvent(event);
           break;
 
         case 'levelUp':
           console.log(`Level Up! Now at level ${event.level}`);
           soundManager.playLevelUp();
-          // Trigger commentary for level up
           this.commentary.handleGameEvent(event);
           break;
       }
@@ -229,9 +313,20 @@ class TetrisGame {
     this.commentary.stop();
   }
 
-  // Public method to set API key programmatically
-  public setApiKey(apiKey: string): void {
-    this.commentary.setApiKey(apiKey);
+  // Public methods for configuration
+  public setProvider(provider: 'ollama' | 'anthropic' | 'auto'): void {
+    this.commentary.setProvider(provider);
+    localStorage.setItem('llm_provider', provider);
+  }
+
+  public setOllamaConfig(endpoint: string, model: string): void {
+    this.commentary.setOllamaConfig(endpoint, model);
+    localStorage.setItem('ollama_endpoint', endpoint);
+    localStorage.setItem('ollama_model', model);
+  }
+
+  public setAnthropicApiKey(apiKey: string): void {
+    this.commentary.setAnthropicApiKey(apiKey);
     localStorage.setItem('anthropic_api_key', apiKey);
   }
 }
@@ -240,7 +335,7 @@ class TetrisGame {
 document.addEventListener('DOMContentLoaded', () => {
   const game = new TetrisGame();
 
-  // Expose to window for debugging and API key setting
+  // Expose to window for debugging and configuration
   (window as unknown as { tetris: TetrisGame }).tetris = game;
 });
 

@@ -8,8 +8,10 @@ import { GameEvent } from '../core/GameEngine';
 export interface CommentaryManagerConfig {
   enabled: boolean;
   minInterval: number;      // Minimum ms between comments
-  aiEnabled: boolean;
-  apiKey: string;
+  provider: 'ollama' | 'anthropic' | 'auto';
+  ollamaEndpoint: string;
+  ollamaModel: string;
+  anthropicApiKey: string;
   ttsRate: number;
   ttsVolume: number;
 }
@@ -17,8 +19,10 @@ export interface CommentaryManagerConfig {
 const DEFAULT_CONFIG: CommentaryManagerConfig = {
   enabled: true,
   minInterval: 3000,        // 3 seconds between comments
-  aiEnabled: true,
-  apiKey: '',
+  provider: 'auto',         // Auto-detect: prefer local, fallback to cloud
+  ollamaEndpoint: 'http://localhost:11434',
+  ollamaModel: 'qwen2.5:latest',
+  anthropicApiKey: '',
   ttsRate: 1.1,
   ttsVolume: 0.8,
 };
@@ -61,14 +65,33 @@ export class CommentaryManager {
     });
 
     this.commentary = new CommentaryEngine({
-      apiKey: this.config.apiKey,
-      useAI: this.config.aiEnabled,
+      provider: this.config.provider,
+      ollamaEndpoint: this.config.ollamaEndpoint,
+      ollamaModel: this.config.ollamaModel,
+      anthropicApiKey: this.config.anthropicApiKey,
     });
   }
 
+  // Provider configuration
+  public setProvider(provider: 'ollama' | 'anthropic' | 'auto'): void {
+    this.config.provider = provider;
+    this.commentary.setProvider(provider);
+  }
+
+  public setOllamaConfig(endpoint: string, model: string): void {
+    this.config.ollamaEndpoint = endpoint;
+    this.config.ollamaModel = model;
+    this.commentary.setOllamaConfig(endpoint, model);
+  }
+
+  public setAnthropicApiKey(apiKey: string): void {
+    this.config.anthropicApiKey = apiKey;
+    this.commentary.setAnthropicApiKey(apiKey);
+  }
+
+  // For backwards compatibility
   public setApiKey(apiKey: string): void {
-    this.config.apiKey = apiKey;
-    this.commentary.setApiKey(apiKey);
+    this.setAnthropicApiKey(apiKey);
   }
 
   public setEnabled(enabled: boolean): void {
@@ -79,12 +102,23 @@ export class CommentaryManager {
   }
 
   public setAIEnabled(enabled: boolean): void {
-    this.config.aiEnabled = enabled;
-    this.commentary.setUseAI(enabled);
+    // When AI is disabled, we just use fallback responses
+    // This is handled automatically by the CommentaryEngine
+    this.config.enabled = enabled;
   }
 
   public updateContext(context: Partial<GameContext>): void {
     this.gameContext = { ...this.gameContext, ...context };
+  }
+
+  // Get current provider status
+  public async getProviderStatus(): Promise<{
+    ollama: boolean;
+    anthropic: boolean;
+    preferred: string;
+    active: string | null;
+  }> {
+    return this.commentary.getStatus();
   }
 
   // Main method to handle game events
@@ -165,8 +199,6 @@ export class CommentaryManager {
         // Priority speak for important events
         const isPriority = EVENT_PRIORITY[moveType] >= 70;
         this.tts.speak(comment, isPriority);
-
-        console.log(`Commentary [${moveType}]: "${comment}"`);
       } catch (error) {
         console.error('Commentary error:', error);
       } finally {
@@ -192,10 +224,6 @@ export class CommentaryManager {
 
   public stop(): void {
     this.tts.stop();
-  }
-
-  public isAIEnabled(): boolean {
-    return this.commentary.isAIEnabled();
   }
 
   public isTTSAvailable(): boolean {
