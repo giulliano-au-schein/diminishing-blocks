@@ -6,8 +6,29 @@ export class SoundManager {
   private masterVolume: number = 0.3;
   private muted: boolean = false;
 
+  // Background music properties
+  private musicBuffer: AudioBuffer | null = null;
+  private musicSource: AudioBufferSourceNode | null = null;
+  private musicGainNode: GainNode | null = null;
+  private musicVolume: number = 0.3;
+  private musicPlaying: boolean = false;
+  private musicEnabled: boolean = true;
+
   constructor() {
     // AudioContext will be created on first user interaction
+    this.loadMusicPreferences();
+  }
+
+  private loadMusicPreferences(): void {
+    const savedMusicEnabled = localStorage.getItem('musicEnabled');
+    const savedMusicVolume = localStorage.getItem('musicVolume');
+
+    if (savedMusicEnabled !== null) {
+      this.musicEnabled = savedMusicEnabled === 'true';
+    }
+    if (savedMusicVolume !== null) {
+      this.musicVolume = parseFloat(savedMusicVolume);
+    }
   }
 
   private ensureContext(): AudioContext | null {
@@ -175,6 +196,118 @@ export class SoundManager {
 
   public isMuted(): boolean {
     return this.muted;
+  }
+
+  // Background music methods
+  public async loadBackgroundMusic(url: string): Promise<boolean> {
+    const ctx = this.ensureContext();
+    if (!ctx) return false;
+
+    try {
+      const response = await fetch(url);
+      if (!response.ok) {
+        console.warn(`Failed to fetch music: ${response.statusText}`);
+        return false;
+      }
+
+      const arrayBuffer = await response.arrayBuffer();
+      this.musicBuffer = await ctx.decodeAudioData(arrayBuffer);
+      console.log(`Background music loaded: ${url}`);
+      return true;
+    } catch (e) {
+      console.warn('Failed to load background music:', e);
+      return false;
+    }
+  }
+
+  public playBackgroundMusic(): void {
+    if (!this.musicEnabled || this.muted || !this.musicBuffer || this.musicPlaying) return;
+
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+
+    // Create source and gain nodes
+    this.musicSource = ctx.createBufferSource();
+    this.musicGainNode = ctx.createGain();
+
+    this.musicSource.buffer = this.musicBuffer;
+    this.musicSource.loop = true;
+
+    this.musicSource.connect(this.musicGainNode);
+    this.musicGainNode.connect(ctx.destination);
+
+    this.musicGainNode.gain.value = this.musicVolume;
+
+    this.musicSource.start(0);
+    this.musicPlaying = true;
+
+    // Handle when music ends (if loop is disabled)
+    this.musicSource.onended = () => {
+      this.musicPlaying = false;
+    };
+  }
+
+  public stopBackgroundMusic(): void {
+    if (this.musicSource && this.musicPlaying) {
+      try {
+        this.musicSource.stop();
+      } catch (e) {
+        // Already stopped
+      }
+      this.musicSource = null;
+      this.musicPlaying = false;
+    }
+  }
+
+  public pauseBackgroundMusic(): void {
+    // Web Audio API doesn't have pause, so we stop and track position
+    // For simplicity, we just stop - could implement pause with currentTime tracking
+    this.stopBackgroundMusic();
+  }
+
+  public setMusicVolume(volume: number): void {
+    this.musicVolume = Math.max(0, Math.min(1, volume));
+    localStorage.setItem('musicVolume', this.musicVolume.toString());
+
+    if (this.musicGainNode) {
+      this.musicGainNode.gain.value = this.musicVolume;
+    }
+  }
+
+  public getMusicVolume(): number {
+    return this.musicVolume;
+  }
+
+  public toggleMusic(): boolean {
+    this.musicEnabled = !this.musicEnabled;
+    localStorage.setItem('musicEnabled', this.musicEnabled.toString());
+
+    if (this.musicEnabled && !this.musicPlaying) {
+      this.playBackgroundMusic();
+    } else if (!this.musicEnabled && this.musicPlaying) {
+      this.stopBackgroundMusic();
+    }
+
+    return this.musicEnabled;
+  }
+
+  public isMusicEnabled(): boolean {
+    return this.musicEnabled;
+  }
+
+  public isMusicPlaying(): boolean {
+    return this.musicPlaying;
+  }
+
+  // Duck music volume when commentary plays
+  public duckMusic(duck: boolean, fadeDuration: number = 0.3): void {
+    if (!this.musicGainNode) return;
+
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+
+    const targetVolume = duck ? this.musicVolume * 0.3 : this.musicVolume;
+    this.musicGainNode.gain.linearRampToValueAtTime(targetVolume, ctx.currentTime + fadeDuration);
   }
 }
 

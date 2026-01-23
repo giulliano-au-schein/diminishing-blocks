@@ -51,6 +51,17 @@ class TetrisGame {
 
     // Check provider status on load
     this.updateProviderStatus();
+
+    // Load background music
+    this.loadBackgroundMusic();
+  }
+
+  private async loadBackgroundMusic(): Promise<void> {
+    // Load the main gameplay soundtrack
+    const loaded = await soundManager.loadBackgroundMusic('/src/audio/soundtrack/Midnight Victory Lap.mp3');
+    if (loaded) {
+      console.log('Background music ready: Midnight Victory Lap');
+    }
   }
 
   private loadSavedConfig(): void {
@@ -440,6 +451,9 @@ class TetrisGame {
     // Start game engine
     this.engine.start(1);
 
+    // Start background music
+    soundManager.playBackgroundMusic();
+
     // Start game loop
     if (!this.isRunning) {
       this.isRunning = true;
@@ -476,6 +490,7 @@ class TetrisGame {
     cancelAnimationFrame(this.animationFrameId);
     this.inputHandler.detach();
     this.commentary.stop();
+    soundManager.stopBackgroundMusic();
   }
 
   // Public methods for configuration
