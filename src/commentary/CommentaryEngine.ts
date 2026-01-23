@@ -1,10 +1,19 @@
 // Commentary Engine - Generates snarky comments using LLM
 // Supports local (Ollama/Qwen2.5) and cloud (Anthropic) providers
-// Now with pre-generated Trump-style commentary cache
+// Now with pre-generated Trump-style commentary AND audio cache
+// Uses disk-based pre-generated audio first, then live Chatterbox generation
 
 import { LLMManager, COMMENTARY_SYSTEM_PROMPT } from './LLMProvider';
 import { CommentaryCache, ProgressCallback } from './CommentaryCache';
+import { getPreGeneratedAudio, PreGeneratedAudio } from './PreGeneratedAudio';
 export type { ProgressCallback } from './CommentaryCache';
+
+// Commentary result with optional pre-generated audio
+export interface CommentaryResult {
+  text: string;
+  audioBlob: Blob | null;
+  source: 'cache' | 'llm' | 'fallback';
+}
 
 export type MoveType =
   | 'single'      // 1 line clear
@@ -125,6 +134,10 @@ export class CommentaryEngine {
   private lastComments: Map<MoveType, string[]> = new Map();
   private cache: CommentaryCache;
   private useCache: boolean = false;
+  private chatterboxServerUrl: string = 'http://localhost:8000';
+  private voiceReferenceAudio: string = '/src/audio/voice.mp3';
+  private preGeneratedAudio: PreGeneratedAudio;
+  private preGeneratedLoaded: boolean = false;
 
   constructor(config: Partial<CommentaryConfig> = {}) {
     this.llmManager = new LLMManager({
@@ -134,19 +147,69 @@ export class CommentaryEngine {
       anthropicApiKey: config.anthropicApiKey || '',
     });
 
-    // Initialize commentary cache for pre-generation
+    // Initialize commentary cache for live pre-generation
     this.cache = new CommentaryCache(this.llmManager, 5);
+
+    // Initialize pre-generated audio loader (disk-based)
+    this.preGeneratedAudio = getPreGeneratedAudio();
+    this.loadPreGeneratedAudio();
   }
 
-  // Pre-generate Trump-style commentary before game starts
+  // Load pre-generated audio files from disk
+  private async loadPreGeneratedAudio(): Promise<void> {
+    try {
+      const loaded = await this.preGeneratedAudio.load();
+      this.preGeneratedLoaded = loaded;
+      if (loaded) {
+        console.log('CommentaryEngine: Pre-generated audio files loaded from disk');
+      }
+    } catch (error) {
+      console.warn('CommentaryEngine: Failed to load pre-generated audio:', error);
+    }
+  }
+
+  // Configure Chatterbox for audio pre-generation
+  public setChatterboxConfig(serverUrl: string, referenceAudioPath?: string): void {
+    this.chatterboxServerUrl = serverUrl;
+    if (referenceAudioPath) {
+      this.voiceReferenceAudio = referenceAudioPath;
+    }
+    this.cache.setChatterboxConfig(serverUrl, referenceAudioPath);
+  }
+
+  // Pre-generate Trump-style commentary AND audio before game starts
   public async pregenerateCommentary(onProgress?: ProgressCallback): Promise<boolean> {
-    console.log('Starting Trump-style commentary pre-generation...');
+    console.log('Starting Trump-style commentary + audio pre-generation...');
+
+    // Ensure Chatterbox config is set before pre-generating
+    this.cache.setChatterboxConfig(this.chatterboxServerUrl, this.voiceReferenceAudio);
+
     const success = await this.cache.pregenerate(onProgress);
     if (success) {
       this.useCache = true;
-      console.log('Commentary cache ready!', this.cache.getStats());
+      const stats = this.cache.getStats();
+      console.log(`Commentary cache ready! ${stats.total} comments, ${stats.withAudio} with audio`);
     }
     return success;
+  }
+
+  // Check if cached audio is available (includes disk pre-generated)
+  public hasCachedAudio(): boolean {
+    return (this.preGeneratedLoaded && this.preGeneratedAudio.hasAnyUnused()) || this.cache.hasAudio();
+  }
+
+  // Get pre-generated audio stats
+  public getPreGeneratedStats(): { total: number; used: number; remaining: number } | null {
+    if (!this.preGeneratedLoaded) return null;
+    const stats = this.preGeneratedAudio.getStats();
+    return { total: stats.total, used: stats.used, remaining: stats.remaining };
+  }
+
+  // Reset pre-generated audio for new game (marks all as unused again)
+  public resetPreGeneratedAudio(): void {
+    if (this.preGeneratedLoaded) {
+      this.preGeneratedAudio.reset();
+    }
   }
 
   // Check if cache is ready
@@ -181,32 +244,64 @@ export class CommentaryEngine {
     return this.llmManager.getStatus();
   }
 
-  // Main generation method
+  // Main generation method (returns text only for backwards compatibility)
   public async generateComment(moveType: MoveType, context: GameContext): Promise<string> {
-    // Try cache first if enabled and ready
-    if (this.useCache && this.cache.ready()) {
-      const cachedComment = this.cache.getComment(moveType);
-      if (cachedComment) {
-        console.log(`Commentary [${moveType}] via Cache (Trump): "${cachedComment}"`);
-        return cachedComment;
+    const result = await this.generateCommentWithAudio(moveType, context);
+    return result.text;
+  }
+
+  // Generate commentary - ONLY uses pre-generated voice-cloned audio
+  // No live generation fallback - all audio must be pre-generated
+  public async generateCommentWithAudio(moveType: MoveType, context: GameContext): Promise<CommentaryResult> {
+    // Only use disk-based pre-generated audio (voice-cloned)
+    if (this.preGeneratedLoaded) {
+      const preGenAudio = this.preGeneratedAudio.getAudio(moveType);
+      if (preGenAudio) {
+        console.log(`Commentary [${moveType}] via PreGen (Trump) +audio: "${preGenAudio.text}"`);
+        // Fetch the audio file and convert to blob
+        try {
+          const response = await fetch(preGenAudio.audioUrl);
+          if (response.ok) {
+            const audioBlob = await response.blob();
+            return {
+              text: preGenAudio.text,
+              audioBlob,
+              source: 'cache',
+            };
+          }
+        } catch (error) {
+          console.warn('Failed to load pre-generated audio file:', error);
+        }
+      } else {
+        // All audio for this type has been used - reset and get a fresh one
+        console.log(`Commentary [${moveType}]: All audio used, resetting pool`);
+        this.preGeneratedAudio.resetType(moveType);
+        const freshAudio = this.preGeneratedAudio.getAudio(moveType);
+        if (freshAudio) {
+          try {
+            const response = await fetch(freshAudio.audioUrl);
+            if (response.ok) {
+              const audioBlob = await response.blob();
+              return {
+                text: freshAudio.text,
+                audioBlob,
+                source: 'cache',
+              };
+            }
+          } catch (error) {
+            console.warn('Failed to load pre-generated audio file:', error);
+          }
+        }
       }
     }
 
-    // Try live LLM generation
-    try {
-      const userPrompt = this.buildPrompt(moveType, context);
-      const response = await this.llmManager.generate(COMMENTARY_SYSTEM_PROMPT, userPrompt);
-
-      if (response?.text) {
-        console.log(`Commentary [${moveType}] via ${response.provider}: "${response.text}"`);
-        return response.text;
-      }
-    } catch (error) {
-      console.warn('LLM commentary failed, using fallback:', error);
-    }
-
-    // Fallback to pre-generated responses
-    return this.getFallbackComment(moveType);
+    // If pre-generated audio not available, return silent (no commentary)
+    console.warn(`Commentary [${moveType}]: No pre-generated audio available`);
+    return {
+      text: '',
+      audioBlob: null,
+      source: 'fallback',
+    };
   }
 
   private buildPrompt(moveType: MoveType, context: GameContext): string {

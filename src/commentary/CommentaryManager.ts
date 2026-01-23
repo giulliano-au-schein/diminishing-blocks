@@ -1,6 +1,7 @@
 // Commentary Manager - Coordinates commentary generation and TTS playback
 // Handles rate limiting and prioritization of comments
 // Supports Chatterbox TTS (voice cloning) with Web Speech API fallback
+// Now with pre-generated audio playback for zero-latency commentary
 
 import { UnifiedTTSEngine, TTSProvider } from './UnifiedTTSEngine';
 import { CommentaryEngine, MoveType, GameContext } from './CommentaryEngine';
@@ -58,6 +59,7 @@ export class CommentaryManager {
   private config: CommentaryManagerConfig;
   private lastCommentTime: number = 0;
   private pendingComment: Promise<void> | null = null;
+  private currentPreGenAudio: HTMLAudioElement | null = null;
   private gameContext: GameContext = {
     score: 0,
     level: 1,
@@ -91,6 +93,12 @@ export class CommentaryManager {
       ollamaModel: this.config.ollamaModel,
       anthropicApiKey: this.config.anthropicApiKey,
     });
+
+    // Pass Chatterbox config to commentary engine for audio pre-generation
+    this.commentary.setChatterboxConfig(
+      this.config.chatterboxServerUrl,
+      this.config.voiceReferenceAudio
+    );
   }
 
   // Provider configuration
@@ -215,17 +223,66 @@ export class CommentaryManager {
 
     this.pendingComment = (async () => {
       try {
-        const comment = await this.commentary.generateComment(moveType, this.gameContext);
+        // Get commentary with optional pre-generated audio
+        const result = await this.commentary.generateCommentWithAudio(moveType, this.gameContext);
 
         // Priority speak for important events
         const isPriority = EVENT_PRIORITY[moveType] >= 70;
-        this.tts.speak(comment, isPriority);
+
+        // Only play pre-generated audio (no live TTS fallback)
+        if (result.audioBlob) {
+          console.log(`Playing pre-generated audio for ${moveType}`);
+          await this.playPreGeneratedAudio(result.audioBlob, isPriority);
+        } else if (result.text) {
+          // No audio available - skip commentary silently
+          console.log(`No pre-generated audio for ${moveType}, skipping`);
+        }
       } catch (error) {
         console.error('Commentary error:', error);
       } finally {
         this.pendingComment = null;
       }
     })();
+  }
+
+  // Play pre-generated audio blob directly
+  private async playPreGeneratedAudio(audioBlob: Blob, priority: boolean): Promise<void> {
+    return new Promise((resolve, reject) => {
+      // Stop current audio if priority
+      if (priority) {
+        this.tts.stop();
+        if (this.currentPreGenAudio) {
+          this.currentPreGenAudio.pause();
+          this.currentPreGenAudio = null;
+        }
+      }
+
+      const audioUrl = URL.createObjectURL(audioBlob);
+      const audio = new Audio(audioUrl);
+      audio.volume = this.config.ttsVolume;
+
+      this.currentPreGenAudio = audio;
+
+      audio.onended = () => {
+        URL.revokeObjectURL(audioUrl);
+        this.currentPreGenAudio = null;
+        resolve();
+      };
+
+      audio.onerror = (error) => {
+        URL.revokeObjectURL(audioUrl);
+        this.currentPreGenAudio = null;
+        console.error('Pre-generated audio playback error:', error);
+        reject(error);
+      };
+
+      audio.play().catch((err) => {
+        URL.revokeObjectURL(audioUrl);
+        this.currentPreGenAudio = null;
+        console.error('Pre-generated audio play failed:', err);
+        reject(err);
+      });
+    });
   }
 
   // Check for near-death situation
@@ -245,6 +302,11 @@ export class CommentaryManager {
 
   public stop(): void {
     this.tts.stop();
+    // Also stop any pre-generated audio playback
+    if (this.currentPreGenAudio) {
+      this.currentPreGenAudio.pause();
+      this.currentPreGenAudio = null;
+    }
   }
 
   public isTTSAvailable(): boolean {
@@ -276,10 +338,13 @@ export class CommentaryManager {
     if (referenceAudio) {
       this.config.voiceReferenceAudio = referenceAudio;
     }
+    // Update TTS engine config for live generation fallback
     this.tts.setChatterboxConfig({
       serverUrl,
       referenceAudioPath: referenceAudio || this.config.voiceReferenceAudio,
     });
+    // Update commentary engine config for pre-generation
+    this.commentary.setChatterboxConfig(serverUrl, referenceAudio || this.config.voiceReferenceAudio);
   }
 
   public async getTTSProviderStatus(): Promise<{
@@ -304,6 +369,22 @@ export class CommentaryManager {
   // Check if currently generating commentary
   public isGenerating(): boolean {
     return this.commentary.isGenerating();
+  }
+
+  // Check if pre-generated audio is available
+  public hasCachedAudio(): boolean {
+    return this.commentary.hasCachedAudio();
+  }
+
+  // Reset pre-generated audio for new game
+  public resetForNewGame(): void {
+    this.commentary.resetPreGeneratedAudio();
+    console.log('CommentaryManager: Reset for new game');
+  }
+
+  // Get pre-generated audio stats
+  public getPreGeneratedStats(): { total: number; used: number; remaining: number } | null {
+    return this.commentary.getPreGeneratedStats();
   }
 }
 

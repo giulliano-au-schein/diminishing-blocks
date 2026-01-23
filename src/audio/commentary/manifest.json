@@ -1,0 +1,1344 @@
+{
+  "single": [
+    {
+      "file": "single_1.wav",
+      "text": "One line? Sad! I clear four lines, always. Believe me."
+    },
+    {
+      "file": "single_2.wav",
+      "text": "Pathetic! One line is for losers. Total low energy."
+    },
+    {
+      "file": "single_3.wav",
+      "text": "One measly line? I've seen better from beginners, folks."
+    },
+    {
+      "file": "single_4.wav",
+      "text": "Weak! Very weak! Nobody respects single lines."
+    },
+    {
+      "file": "single_5.wav",
+      "text": "One line, that's it? You're making me look bad here!"
+    },
+    {
+      "file": "single_6.wav",
+      "text": "A single line? That's amateur hour, folks!"
+    },
+    {
+      "file": "single_7.wav",
+      "text": "One line cleared. Not impressed. Not even a little."
+    },
+    {
+      "file": "single_8.wav",
+      "text": "Sad! Just sad! One line is nothing to celebrate."
+    },
+    {
+      "file": "single_9.wav",
+      "text": "You call that progress? One line? Please!"
+    },
+    {
+      "file": "single_10.wav",
+      "text": "My buildings are bigger than your one-line clears!"
+    },
+    {
+      "file": "single_11.wav",
+      "text": "One line? Even my opponents do better. Embarrassing!"
+    },
+    {
+      "file": "single_12.wav",
+      "text": "That's it? One line? Total disappointment!"
+    },
+    {
+      "file": "single_13.wav",
+      "text": "A single line. How incredibly mediocre. Believe me."
+    },
+    {
+      "file": "single_14.wav",
+      "text": "One line at a time? You'll be here forever!"
+    },
+    {
+      "file": "single_15.wav",
+      "text": "Weak sauce! One line is for people with no ambition!"
+    },
+    {
+      "file": "single_16.wav",
+      "text": "One line? I've seen better plays from children!"
+    },
+    {
+      "file": "single_17.wav",
+      "text": "That single line is a disgrace to Tetris everywhere!"
+    },
+    {
+      "file": "single_18.wav",
+      "text": "One line cleared. Wake me when something happens!"
+    },
+    {
+      "file": "single_19.wav",
+      "text": "Pathetic performance! One line? Really? Come on!"
+    },
+    {
+      "file": "single_20.wav",
+      "text": "A single line. The crowd goes mild. Very mild."
+    },
+    {
+      "file": "single_21.wav",
+      "text": "One line? That's not winning, that's barely surviving!"
+    },
+    {
+      "file": "single_22.wav",
+      "text": "Sad single line! I expected more. Much more!"
+    },
+    {
+      "file": "single_23.wav",
+      "text": "One line cleared. My grandmother does better!"
+    },
+    {
+      "file": "single_24.wav",
+      "text": "That's the best you got? One measly line? Weak!"
+    },
+    {
+      "file": "single_25.wav",
+      "text": "Single line energy. Very low. The lowest!"
+    },
+    {
+      "file": "single_26.wav",
+      "text": "One line? Not tremendous. Not even close!"
+    },
+    {
+      "file": "single_27.wav",
+      "text": "A single line clear. How utterly unimpressive!"
+    },
+    {
+      "file": "single_28.wav",
+      "text": "One line? You're killing me here! Step it up!"
+    },
+    {
+      "file": "single_29.wav",
+      "text": "Pathetic! One line is what losers settle for!"
+    },
+    {
+      "file": "single_30.wav",
+      "text": "One line cleared. Yawn. Total yawn, folks!"
+    }
+  ],
+  "double": [
+    {
+      "file": "double_1.wav",
+      "text": "Two lines? Getting warmer, but still amateur hour!"
+    },
+    {
+      "file": "double_2.wav",
+      "text": "Double clear! Okay, not terrible. I've done better though."
+    },
+    {
+      "file": "double_3.wav",
+      "text": "Two lines is okay. Not tremendous, but okay. Believe me."
+    },
+    {
+      "file": "double_4.wav",
+      "text": "Getting somewhere! Two lines, almost respectable."
+    },
+    {
+      "file": "double_5.wav",
+      "text": "Double! That's more like it, but I want four, always four!"
+    },
+    {
+      "file": "double_6.wav",
+      "text": "Two lines! You're improving! Still not great though."
+    },
+    {
+      "file": "double_7.wav",
+      "text": "A double! Mediocre progress, but progress nonetheless!"
+    },
+    {
+      "file": "double_8.wav",
+      "text": "Two lines cleared! We're getting somewhere, folks!"
+    },
+    {
+      "file": "double_9.wav",
+      "text": "Double clear! Not bad, not great. Just okay."
+    },
+    {
+      "file": "double_10.wav",
+      "text": "Two lines? Better than one, but still disappointing!"
+    },
+    {
+      "file": "double_11.wav",
+      "text": "A double! You're starting to figure this out!"
+    },
+    {
+      "file": "double_12.wav",
+      "text": "Two lines! Almost respectable. Almost!"
+    },
+    {
+      "file": "double_13.wav",
+      "text": "Double clear! The crowd acknowledges your existence!"
+    },
+    {
+      "file": "double_14.wav",
+      "text": "Two lines at once! Now you're thinking!"
+    },
+    {
+      "file": "double_15.wav",
+      "text": "A double! That's twice as good as terrible!"
+    },
+    {
+      "file": "double_16.wav",
+      "text": "Two lines cleared! Making progress, I suppose!"
+    },
+    {
+      "file": "double_17.wav",
+      "text": "Double! Getting better! Still room for improvement!"
+    },
+    {
+      "file": "double_18.wav",
+      "text": "Two lines? Okay, I'll give you that one. Barely."
+    },
+    {
+      "file": "double_19.wav",
+      "text": "A double clear! Not embarrassing yourself anymore!"
+    },
+    {
+      "file": "double_20.wav",
+      "text": "Two lines! That's more like it! Keep going!"
+    },
+    {
+      "file": "double_21.wav",
+      "text": "Double! You're learning! Slowly, but learning!"
+    },
+    {
+      "file": "double_22.wav",
+      "text": "Two lines cleared! Average at best, but acceptable!"
+    },
+    {
+      "file": "double_23.wav",
+      "text": "A double! The bare minimum of competence!"
+    },
+    {
+      "file": "double_24.wav",
+      "text": "Two lines! You can do better, but not bad!"
+    },
+    {
+      "file": "double_25.wav",
+      "text": "Double clear! Showing some potential finally!"
+    },
+    {
+      "file": "double_26.wav",
+      "text": "Two lines at once! Now we're talking, sort of!"
+    },
+    {
+      "file": "double_27.wav",
+      "text": "A double! Not tremendous, but not terrible either!"
+    },
+    {
+      "file": "double_28.wav",
+      "text": "Two lines! Better than most losers out there!"
+    },
+    {
+      "file": "double_29.wav",
+      "text": "Double clear! You're not completely hopeless!"
+    },
+    {
+      "file": "double_30.wav",
+      "text": "Two lines! Okay play! Just okay though!"
+    }
+  ],
+  "triple": [
+    {
+      "file": "triple_1.wav",
+      "text": "Triple! Now we're talking! Almost as good as me."
+    },
+    {
+      "file": "triple_2.wav",
+      "text": "Three lines! Tremendous effort, very good, very good!"
+    },
+    {
+      "file": "triple_3.wav",
+      "text": "A triple! That's what I call progress. Keep it up!"
+    },
+    {
+      "file": "triple_4.wav",
+      "text": "Three at once! Getting closer to my level of greatness!"
+    },
+    {
+      "file": "triple_5.wav",
+      "text": "Triple clear! Fantastic! You're learning from the best!"
+    },
+    {
+      "file": "triple_6.wav",
+      "text": "Three lines! Beautiful! Almost presidential quality!"
+    },
+    {
+      "file": "triple_7.wav",
+      "text": "A triple! Now that's a power move, folks!"
+    },
+    {
+      "file": "triple_8.wav",
+      "text": "Three lines cleared! Impressive! Very impressive!"
+    },
+    {
+      "file": "triple_9.wav",
+      "text": "Triple! You're starting to play like a winner!"
+    },
+    {
+      "file": "triple_10.wav",
+      "text": "Three at once! That's the kind of energy I like!"
+    },
+    {
+      "file": "triple_11.wav",
+      "text": "A triple clear! Outstanding! Keep that momentum!"
+    },
+    {
+      "file": "triple_12.wav",
+      "text": "Three lines! Tremendous! Absolutely tremendous!"
+    },
+    {
+      "file": "triple_13.wav",
+      "text": "Triple! Now you're showing some real skill!"
+    },
+    {
+      "file": "triple_14.wav",
+      "text": "Three lines cleared! The crowd goes wild! Believe me!"
+    },
+    {
+      "file": "triple_15.wav",
+      "text": "A triple! That's how champions start to play!"
+    },
+    {
+      "file": "triple_16.wav",
+      "text": "Three at once! Getting into my territory now!"
+    },
+    {
+      "file": "triple_17.wav",
+      "text": "Triple clear! Magnificent! Simply magnificent!"
+    },
+    {
+      "file": "triple_18.wav",
+      "text": "Three lines! You're playing with purpose now!"
+    },
+    {
+      "file": "triple_19.wav",
+      "text": "A triple! That's what I call making moves!"
+    },
+    {
+      "file": "triple_20.wav",
+      "text": "Three lines cleared! Excellence in action!"
+    },
+    {
+      "file": "triple_21.wav",
+      "text": "Triple! Powerful! Very powerful play!"
+    },
+    {
+      "file": "triple_22.wav",
+      "text": "Three at once! Now we're getting somewhere big!"
+    },
+    {
+      "file": "triple_23.wav",
+      "text": "A triple clear! This is quality gameplay!"
+    },
+    {
+      "file": "triple_24.wav",
+      "text": "Three lines! Spectacular! Keep it coming!"
+    },
+    {
+      "file": "triple_25.wav",
+      "text": "Triple! You've got potential! Real potential!"
+    },
+    {
+      "file": "triple_26.wav",
+      "text": "Three lines cleared! That's winner material!"
+    },
+    {
+      "file": "triple_27.wav",
+      "text": "A triple! Strong move! Very strong!"
+    },
+    {
+      "file": "triple_28.wav",
+      "text": "Three at once! The best play in a while!"
+    },
+    {
+      "file": "triple_29.wav",
+      "text": "Triple clear! Impressive stuff! Very impressive!"
+    },
+    {
+      "file": "triple_30.wav",
+      "text": "Three lines! That's what greatness looks like!"
+    }
+  ],
+  "tetris": [
+    {
+      "file": "tetris_1.wav",
+      "text": "TETRIS! Now THAT is what I call winning! Beautiful!"
+    },
+    {
+      "file": "tetris_2.wav",
+      "text": "Four lines! Tremendous! The best play, the absolute best!"
+    },
+    {
+      "file": "tetris_3.wav",
+      "text": "TETRIS! Nobody does it better than that! Pure greatness!"
+    },
+    {
+      "file": "tetris_4.wav",
+      "text": "That's a TETRIS, folks! Huge! Absolutely huge!"
+    },
+    {
+      "file": "tetris_5.wav",
+      "text": "Four lines cleared! That's presidential level gaming!"
+    },
+    {
+      "file": "tetris_6.wav",
+      "text": "TETRIS! Perfect! Absolutely perfect! I love it!"
+    },
+    {
+      "file": "tetris_7.wav",
+      "text": "Four lines at once! That's how winners play!"
+    },
+    {
+      "file": "tetris_8.wav",
+      "text": "TETRIS! Magnificent! The best move in the game!"
+    },
+    {
+      "file": "tetris_9.wav",
+      "text": "Four lines! Spectacular! Simply spectacular!"
+    },
+    {
+      "file": "tetris_10.wav",
+      "text": "TETRIS! That's what I'm talking about! Excellence!"
+    },
+    {
+      "file": "tetris_11.wav",
+      "text": "Four lines cleared! Unbelievable! The best!"
+    },
+    {
+      "file": "tetris_12.wav",
+      "text": "TETRIS! You're playing like a champion now!"
+    },
+    {
+      "file": "tetris_13.wav",
+      "text": "Four at once! Tremendous! The crowd goes crazy!"
+    },
+    {
+      "file": "tetris_14.wav",
+      "text": "TETRIS! Beautiful execution! Just beautiful!"
+    },
+    {
+      "file": "tetris_15.wav",
+      "text": "Four lines! That's the kind of winning I respect!"
+    },
+    {
+      "file": "tetris_16.wav",
+      "text": "TETRIS! Phenomenal! Absolutely phenomenal!"
+    },
+    {
+      "file": "tetris_17.wav",
+      "text": "Four lines cleared! Peak performance! The peak!"
+    },
+    {
+      "file": "tetris_18.wav",
+      "text": "TETRIS! Outstanding! You're a natural!"
+    },
+    {
+      "file": "tetris_19.wav",
+      "text": "Four at once! That's big league gaming right there!"
+    },
+    {
+      "file": "tetris_20.wav",
+      "text": "TETRIS! Incredible! Simply incredible!"
+    },
+    {
+      "file": "tetris_21.wav",
+      "text": "Four lines! Maximum points! Maximum winning!"
+    },
+    {
+      "file": "tetris_22.wav",
+      "text": "TETRIS! That's what greatness looks like, folks!"
+    },
+    {
+      "file": "tetris_23.wav",
+      "text": "Four lines cleared! Historic! A historic play!"
+    },
+    {
+      "file": "tetris_24.wav",
+      "text": "TETRIS! Perfect execution! Like a true professional!"
+    },
+    {
+      "file": "tetris_25.wav",
+      "text": "Four at once! Dominating! Total domination!"
+    },
+    {
+      "file": "tetris_26.wav",
+      "text": "TETRIS! The best play possible! You did it!"
+    },
+    {
+      "file": "tetris_27.wav",
+      "text": "Four lines! That's how you make Tetris great!"
+    },
+    {
+      "file": "tetris_28.wav",
+      "text": "TETRIS! Exceptional! Truly exceptional!"
+    },
+    {
+      "file": "tetris_29.wav",
+      "text": "Four lines cleared! Masterful! A masterful play!"
+    },
+    {
+      "file": "tetris_30.wav",
+      "text": "TETRIS! Victory in motion! Beautiful victory!"
+    }
+  ],
+  "hardDrop": [
+    {
+      "file": "hardDrop_1.wav",
+      "text": "BOOM! Hard drop! Decisive, powerful, I love it!"
+    },
+    {
+      "file": "hardDrop_2.wav",
+      "text": "Slam it down! That's the aggressive play I like to see!"
+    },
+    {
+      "file": "hardDrop_3.wav",
+      "text": "Hard drop! Quick and powerful, just like my decisions!"
+    },
+    {
+      "file": "hardDrop_4.wav",
+      "text": "Bang! That's how you do it! Fast and furious!"
+    },
+    {
+      "file": "hardDrop_5.wav",
+      "text": "Dropped it hard! No hesitation, that's a winner move!"
+    },
+    {
+      "file": "hardDrop_6.wav",
+      "text": "SLAM! That's what I call commitment, folks!"
+    },
+    {
+      "file": "hardDrop_7.wav",
+      "text": "Hard drop! Aggressive! I respect that energy!"
+    },
+    {
+      "file": "hardDrop_8.wav",
+      "text": "Boom! Down it goes! Powerful play!"
+    },
+    {
+      "file": "hardDrop_9.wav",
+      "text": "Hard drop! That's decisive action right there!"
+    },
+    {
+      "file": "hardDrop_10.wav",
+      "text": "BANG! No hesitation! Love that confidence!"
+    },
+    {
+      "file": "hardDrop_11.wav",
+      "text": "Dropped it like a boss! Fast and strong!"
+    },
+    {
+      "file": "hardDrop_12.wav",
+      "text": "Hard drop! That's how leaders make moves!"
+    },
+    {
+      "file": "hardDrop_13.wav",
+      "text": "SLAM! Quick decision! Quick execution!"
+    },
+    {
+      "file": "hardDrop_14.wav",
+      "text": "Boom! Hard and fast! The way it should be!"
+    },
+    {
+      "file": "hardDrop_15.wav",
+      "text": "Hard drop! Assertive! Very assertive play!"
+    },
+    {
+      "file": "hardDrop_16.wav",
+      "text": "BANG! That's power! Pure power!"
+    },
+    {
+      "file": "hardDrop_17.wav",
+      "text": "Dropped it hard! No time for weakness!"
+    },
+    {
+      "file": "hardDrop_18.wav",
+      "text": "Hard drop! Confident move! Very confident!"
+    },
+    {
+      "file": "hardDrop_19.wav",
+      "text": "BOOM! That's what speed looks like!"
+    },
+    {
+      "file": "hardDrop_20.wav",
+      "text": "Slam! Direct and powerful! Love it!"
+    },
+    {
+      "file": "hardDrop_21.wav",
+      "text": "Hard drop! Taking charge! I like that!"
+    },
+    {
+      "file": "hardDrop_22.wav",
+      "text": "BANG! No fear! Dropped it with authority!"
+    },
+    {
+      "file": "hardDrop_23.wav",
+      "text": "Boom! That's aggressive gameplay!"
+    },
+    {
+      "file": "hardDrop_24.wav",
+      "text": "Hard drop! Bold move! Very bold!"
+    },
+    {
+      "file": "hardDrop_25.wav",
+      "text": "SLAM! Fast action! Decisive action!"
+    },
+    {
+      "file": "hardDrop_26.wav",
+      "text": "Dropped hard! That's winner behavior!"
+    },
+    {
+      "file": "hardDrop_27.wav",
+      "text": "Hard drop! Powerful! Tremendously powerful!"
+    },
+    {
+      "file": "hardDrop_28.wav",
+      "text": "BOOM! That's how you make things happen!"
+    },
+    {
+      "file": "hardDrop_29.wav",
+      "text": "Bang! Hard drop! Strong play!"
+    },
+    {
+      "file": "hardDrop_30.wav",
+      "text": "SLAM! Commitment! Total commitment!"
+    }
+  ],
+  "hold": [
+    {
+      "file": "hold_1.wav",
+      "text": "Holding a piece? Indecisive! Just play it, come on!"
+    },
+    {
+      "file": "hold_2.wav",
+      "text": "Saving it for later? Make a decision! Low energy!"
+    },
+    {
+      "file": "hold_3.wav",
+      "text": "Hold? That's weak! Real players don't hold!"
+    },
+    {
+      "file": "hold_4.wav",
+      "text": "Holding again? Just commit to something already!"
+    },
+    {
+      "file": "hold_5.wav",
+      "text": "The hold button? That's for people who can't decide!"
+    },
+    {
+      "file": "hold_6.wav",
+      "text": "Holding? Hesitation is for losers, folks!"
+    },
+    {
+      "file": "hold_7.wav",
+      "text": "Save it for later? That's not winning attitude!"
+    },
+    {
+      "file": "hold_8.wav",
+      "text": "Hold? Come on! Make a move! Any move!"
+    },
+    {
+      "file": "hold_9.wav",
+      "text": "Holding the piece? Commitment issues much?"
+    },
+    {
+      "file": "hold_10.wav",
+      "text": "The hold? That's what uncertain people do!"
+    },
+    {
+      "file": "hold_11.wav",
+      "text": "Saving it? Just play what you have! Weak!"
+    },
+    {
+      "file": "hold_12.wav",
+      "text": "Hold? That's procrastination in game form!"
+    },
+    {
+      "file": "hold_13.wav",
+      "text": "Holding again? Analysis paralysis, folks!"
+    },
+    {
+      "file": "hold_14.wav",
+      "text": "The hold button? Also known as the fear button!"
+    },
+    {
+      "file": "hold_15.wav",
+      "text": "Saving pieces? That's not how champions play!"
+    },
+    {
+      "file": "hold_16.wav",
+      "text": "Hold? Indecisive! Very indecisive!"
+    },
+    {
+      "file": "hold_17.wav",
+      "text": "Holding? Make up your mind already!"
+    },
+    {
+      "file": "hold_18.wav",
+      "text": "The hold? That's playing scared, folks!"
+    },
+    {
+      "file": "hold_19.wav",
+      "text": "Saving it? Just commit! Take action!"
+    },
+    {
+      "file": "hold_20.wav",
+      "text": "Hold? That's low energy decision making!"
+    },
+    {
+      "file": "hold_21.wav",
+      "text": "Holding the piece? Afraid to commit?"
+    },
+    {
+      "file": "hold_22.wav",
+      "text": "The hold button again? Seriously?"
+    },
+    {
+      "file": "hold_23.wav",
+      "text": "Saving for later? There is no later! Play now!"
+    },
+    {
+      "file": "hold_24.wav",
+      "text": "Hold? That's what losers do when they're scared!"
+    },
+    {
+      "file": "hold_25.wav",
+      "text": "Holding? Stop overthinking! Just drop it!"
+    },
+    {
+      "file": "hold_26.wav",
+      "text": "The hold? Weakness! Pure weakness!"
+    },
+    {
+      "file": "hold_27.wav",
+      "text": "Saving pieces? That's not confident gameplay!"
+    },
+    {
+      "file": "hold_28.wav",
+      "text": "Hold? Come on! Show some decisiveness!"
+    },
+    {
+      "file": "hold_29.wav",
+      "text": "Holding again? That's getting old, folks!"
+    },
+    {
+      "file": "hold_30.wav",
+      "text": "The hold button? Your new best friend? Sad!"
+    }
+  ],
+  "nearDeath": [
+    {
+      "file": "nearDeath_1.wav",
+      "text": "Disaster incoming! You're almost dead! Total collapse!"
+    },
+    {
+      "file": "nearDeath_2.wav",
+      "text": "Stack's too high! This is a catastrophe waiting to happen!"
+    },
+    {
+      "file": "nearDeath_3.wav",
+      "text": "About to lose! Sad! Very sad situation here, folks!"
+    },
+    {
+      "file": "nearDeath_4.wav",
+      "text": "Near death! You need a miracle! This is bad, very bad!"
+    },
+    {
+      "file": "nearDeath_5.wav",
+      "text": "Crisis mode! The stack is huge! And not the good kind of huge!"
+    },
+    {
+      "file": "nearDeath_6.wav",
+      "text": "You're in trouble now! Big trouble! The biggest!"
+    },
+    {
+      "file": "nearDeath_7.wav",
+      "text": "Almost game over! The end is near! Very near!"
+    },
+    {
+      "file": "nearDeath_8.wav",
+      "text": "Stack overflow! Not the website! Your board! Disaster!"
+    },
+    {
+      "file": "nearDeath_9.wav",
+      "text": "Critical situation! You're barely surviving!"
+    },
+    {
+      "file": "nearDeath_10.wav",
+      "text": "Near death! This is what failure looks like!"
+    },
+    {
+      "file": "nearDeath_11.wav",
+      "text": "The stack is massive! Not in a good way! Bad!"
+    },
+    {
+      "file": "nearDeath_12.wav",
+      "text": "You're choking! The pressure got to you!"
+    },
+    {
+      "file": "nearDeath_13.wav",
+      "text": "Almost dead! This is embarrassing! Very embarrassing!"
+    },
+    {
+      "file": "nearDeath_14.wav",
+      "text": "Crisis! Total crisis! Do something! Anything!"
+    },
+    {
+      "file": "nearDeath_15.wav",
+      "text": "Near the top! That's where losers end up!"
+    },
+    {
+      "file": "nearDeath_16.wav",
+      "text": "Stack too high! You played yourself, folks!"
+    },
+    {
+      "file": "nearDeath_17.wav",
+      "text": "About to crash! This is a disaster movie!"
+    },
+    {
+      "file": "nearDeath_18.wav",
+      "text": "Near death experience! In Tetris! Sad!"
+    },
+    {
+      "file": "nearDeath_19.wav",
+      "text": "Critical! Very critical! Emergency situation!"
+    },
+    {
+      "file": "nearDeath_20.wav",
+      "text": "The end is coming! You can feel it! Doom!"
+    },
+    {
+      "file": "nearDeath_21.wav",
+      "text": "Stack overload! Poor planning! Very poor!"
+    },
+    {
+      "file": "nearDeath_22.wav",
+      "text": "Almost finished! And not in a good way!"
+    },
+    {
+      "file": "nearDeath_23.wav",
+      "text": "Near death! This is what happens to losers!"
+    },
+    {
+      "file": "nearDeath_24.wav",
+      "text": "Crisis level! Maximum! The highest crisis!"
+    },
+    {
+      "file": "nearDeath_25.wav",
+      "text": "You're done for! Unless a miracle happens!"
+    },
+    {
+      "file": "nearDeath_26.wav",
+      "text": "Stack danger zone! Red alert! Emergency!"
+    },
+    {
+      "file": "nearDeath_27.wav",
+      "text": "About to fail! Spectacularly! Tremendously!"
+    },
+    {
+      "file": "nearDeath_28.wav",
+      "text": "Near death! The blocks are winning!"
+    },
+    {
+      "file": "nearDeath_29.wav",
+      "text": "Critical mass! One wrong move and boom!"
+    },
+    {
+      "file": "nearDeath_30.wav",
+      "text": "Almost over! You really messed this up!"
+    }
+  ],
+  "gameOver": [
+    {
+      "file": "gameOver_1.wav",
+      "text": "Game over! You're fired! Total disaster! Sad!"
+    },
+    {
+      "file": "gameOver_2.wav",
+      "text": "LOST! Finished! Done! That was a complete catastrophe!"
+    },
+    {
+      "file": "gameOver_3.wav",
+      "text": "Game over, folks! That was the worst! Absolutely terrible!"
+    },
+    {
+      "file": "gameOver_4.wav",
+      "text": "You lost! Loser! I never lose, but you just did!"
+    },
+    {
+      "file": "gameOver_5.wav",
+      "text": "It's over! Total failure! You should be embarrassed!"
+    },
+    {
+      "file": "gameOver_6.wav",
+      "text": "Game over! What a disaster! A complete disaster!"
+    },
+    {
+      "file": "gameOver_7.wav",
+      "text": "FINISHED! The blocks won! They beat you badly!"
+    },
+    {
+      "file": "gameOver_8.wav",
+      "text": "Game over! That was painful to watch! Very painful!"
+    },
+    {
+      "file": "gameOver_9.wav",
+      "text": "Lost! You lost! Everybody saw you lose!"
+    },
+    {
+      "file": "gameOver_10.wav",
+      "text": "It's done! Over! Finished! What a shame!"
+    },
+    {
+      "file": "gameOver_11.wav",
+      "text": "Game over! That was not great! Not great at all!"
+    },
+    {
+      "file": "gameOver_12.wav",
+      "text": "You're out! The game kicked you out! Deservedly!"
+    },
+    {
+      "file": "gameOver_13.wav",
+      "text": "LOST IT ALL! Everything! Total collapse!"
+    },
+    {
+      "file": "gameOver_14.wav",
+      "text": "Game over! Embarrassing performance! Very embarrassing!"
+    },
+    {
+      "file": "gameOver_15.wav",
+      "text": "Finished! Done! Kaput! Better luck never!"
+    },
+    {
+      "file": "gameOver_16.wav",
+      "text": "Game over! That was a trainwreck! Total trainwreck!"
+    },
+    {
+      "file": "gameOver_17.wav",
+      "text": "Lost the game! Lost my respect! Lost everything!"
+    },
+    {
+      "file": "gameOver_18.wav",
+      "text": "It's over! Finally! That was hard to watch!"
+    },
+    {
+      "file": "gameOver_19.wav",
+      "text": "Game over! You call that playing? I don't!"
+    },
+    {
+      "file": "gameOver_20.wav",
+      "text": "DONE! Finished! The worst ending possible!"
+    },
+    {
+      "file": "gameOver_21.wav",
+      "text": "Game over! A spectacular failure! Spectacular!"
+    },
+    {
+      "file": "gameOver_22.wav",
+      "text": "Lost! Big loss! The biggest loss I've seen!"
+    },
+    {
+      "file": "gameOver_23.wav",
+      "text": "It's finished! Your Tetris career is over!"
+    },
+    {
+      "file": "gameOver_24.wav",
+      "text": "Game over! What happened? You choked!"
+    },
+    {
+      "file": "gameOver_25.wav",
+      "text": "LOST! To blocks! Simple blocks beat you!"
+    },
+    {
+      "file": "gameOver_26.wav",
+      "text": "Game over! That was a masterclass in losing!"
+    },
+    {
+      "file": "gameOver_27.wav",
+      "text": "Finished! Done! No more chances for you!"
+    },
+    {
+      "file": "gameOver_28.wav",
+      "text": "Game over! Historic loss! They'll remember this!"
+    },
+    {
+      "file": "gameOver_29.wav",
+      "text": "Lost the game! Along with your dignity!"
+    },
+    {
+      "file": "gameOver_30.wav",
+      "text": "IT'S OVER! Go home! You're done here!"
+    }
+  ],
+  "levelUp": [
+    {
+      "file": "levelUp_1.wav",
+      "text": "Level up! Making progress! Keep going, keep winning!"
+    },
+    {
+      "file": "levelUp_2.wav",
+      "text": "New level! That's what I like to see! Onward and upward!"
+    },
+    {
+      "file": "levelUp_3.wav",
+      "text": "Leveled up! Tremendous! You're getting better, believe me!"
+    },
+    {
+      "file": "levelUp_4.wav",
+      "text": "Higher level! Moving up in the world! Almost like me!"
+    },
+    {
+      "file": "levelUp_5.wav",
+      "text": "Level up! That's growth, folks! Beautiful growth!"
+    },
+    {
+      "file": "levelUp_6.wav",
+      "text": "New level reached! Progress! Real progress!"
+    },
+    {
+      "file": "levelUp_7.wav",
+      "text": "Leveled up! Faster blocks! More challenge! Exciting!"
+    },
+    {
+      "file": "levelUp_8.wav",
+      "text": "Higher! You're going higher! That's the spirit!"
+    },
+    {
+      "file": "levelUp_9.wav",
+      "text": "Level up! Things are getting interesting now!"
+    },
+    {
+      "file": "levelUp_10.wav",
+      "text": "New level! The competition intensifies! Love it!"
+    },
+    {
+      "file": "levelUp_11.wav",
+      "text": "Leveled up! You're earning your stripes!"
+    },
+    {
+      "file": "levelUp_12.wav",
+      "text": "Going up! Level up! That's advancement!"
+    },
+    {
+      "file": "levelUp_13.wav",
+      "text": "New level achieved! Congratulations! Sort of!"
+    },
+    {
+      "file": "levelUp_14.wav",
+      "text": "Level up! Faster gameplay! Can you handle it?"
+    },
+    {
+      "file": "levelUp_15.wav",
+      "text": "Higher level! Bigger challenges! Let's go!"
+    },
+    {
+      "file": "levelUp_16.wav",
+      "text": "Leveled up! You're in the big leagues now!"
+    },
+    {
+      "file": "levelUp_17.wav",
+      "text": "New level! The pressure increases! Exciting!"
+    },
+    {
+      "file": "levelUp_18.wav",
+      "text": "Level up! Progress is beautiful! Beautiful!"
+    },
+    {
+      "file": "levelUp_19.wav",
+      "text": "Going higher! Level by level! Keep climbing!"
+    },
+    {
+      "file": "levelUp_20.wav",
+      "text": "New level reached! You're improving! Maybe!"
+    },
+    {
+      "file": "levelUp_21.wav",
+      "text": "Leveled up! More speed! More intensity!"
+    },
+    {
+      "file": "levelUp_22.wav",
+      "text": "Higher level! You're moving up! Good!"
+    },
+    {
+      "file": "levelUp_23.wav",
+      "text": "Level up! That's what winners do! They level up!"
+    },
+    {
+      "file": "levelUp_24.wav",
+      "text": "New level! Harder challenges ahead! Ready?"
+    },
+    {
+      "file": "levelUp_25.wav",
+      "text": "Leveled up! The game respects your skill!"
+    },
+    {
+      "file": "levelUp_26.wav",
+      "text": "Going up! New level! New opportunities!"
+    },
+    {
+      "file": "levelUp_27.wav",
+      "text": "Level up! Progression! Sweet progression!"
+    },
+    {
+      "file": "levelUp_28.wav",
+      "text": "Higher! Faster! Stronger! Level up!"
+    },
+    {
+      "file": "levelUp_29.wav",
+      "text": "New level achieved! The journey continues!"
+    },
+    {
+      "file": "levelUp_30.wav",
+      "text": "Leveled up! You're getting somewhere now!"
+    }
+  ],
+  "combo": [
+    {
+      "file": "combo_1.wav",
+      "text": "Combo! Back to back! That's what winners do!"
+    },
+    {
+      "file": "combo_2.wav",
+      "text": "On a streak! Multiple clears! Tremendous momentum!"
+    },
+    {
+      "file": "combo_3.wav",
+      "text": "Combo hit! You're on fire! Keep that energy going!"
+    },
+    {
+      "file": "combo_4.wav",
+      "text": "Multiple in a row! That's called winning, folks!"
+    },
+    {
+      "file": "combo_5.wav",
+      "text": "Combo! Unstoppable! That's the kind of power I respect!"
+    },
+    {
+      "file": "combo_6.wav",
+      "text": "Streak! You're streaking! Not literally! In the game!"
+    },
+    {
+      "file": "combo_7.wav",
+      "text": "Combo! Back to back excellence! Beautiful!"
+    },
+    {
+      "file": "combo_8.wav",
+      "text": "On a roll! Combo after combo! Impressive!"
+    },
+    {
+      "file": "combo_9.wav",
+      "text": "Multiple clears! You're building momentum!"
+    },
+    {
+      "file": "combo_10.wav",
+      "text": "Combo! That's sequential winning! Love it!"
+    },
+    {
+      "file": "combo_11.wav",
+      "text": "Streak mode activated! You're on fire!"
+    },
+    {
+      "file": "combo_12.wav",
+      "text": "Combo! Chaining them together! Smart play!"
+    },
+    {
+      "file": "combo_13.wav",
+      "text": "Back to back! Combo power! Tremendous!"
+    },
+    {
+      "file": "combo_14.wav",
+      "text": "On fire! Combo streak! Keep it going!"
+    },
+    {
+      "file": "combo_15.wav",
+      "text": "Multiple hits! Combo master! Almost!"
+    },
+    {
+      "file": "combo_16.wav",
+      "text": "Combo! You're not stopping! Neither should you!"
+    },
+    {
+      "file": "combo_17.wav",
+      "text": "Streak! The combo train has no brakes!"
+    },
+    {
+      "file": "combo_18.wav",
+      "text": "Combo! Consecutive clears! Brilliant!"
+    },
+    {
+      "file": "combo_19.wav",
+      "text": "On a tear! Combo after combo! Wow!"
+    },
+    {
+      "file": "combo_20.wav",
+      "text": "Multiple in a row! Combo champion!"
+    },
+    {
+      "file": "combo_21.wav",
+      "text": "Combo! Building that multiplier! Smart!"
+    },
+    {
+      "file": "combo_22.wav",
+      "text": "Streak continues! You're dominating!"
+    },
+    {
+      "file": "combo_23.wav",
+      "text": "Combo! Back to back to back! Incredible!"
+    },
+    {
+      "file": "combo_24.wav",
+      "text": "On fire! Hot streak! Very hot!"
+    },
+    {
+      "file": "combo_25.wav",
+      "text": "Multiple clears chained! Expert level!"
+    },
+    {
+      "file": "combo_26.wav",
+      "text": "Combo! You can't be stopped! Or can you?"
+    },
+    {
+      "file": "combo_27.wav",
+      "text": "Streak! Riding the wave! Beautiful!"
+    },
+    {
+      "file": "combo_28.wav",
+      "text": "Combo! Sequential brilliance! Love it!"
+    },
+    {
+      "file": "combo_29.wav",
+      "text": "On a roll! Keep the combo alive!"
+    },
+    {
+      "file": "combo_30.wav",
+      "text": "Multiple hits! Combo king! Or queen!"
+    }
+  ],
+  "slowPlay": [
+    {
+      "file": "slowPlay_1.wav",
+      "text": "Come on! Make a move already! Such low energy!"
+    },
+    {
+      "file": "slowPlay_2.wav",
+      "text": "Taking forever! Hurry up! Time is money, folks!"
+    },
+    {
+      "file": "slowPlay_3.wav",
+      "text": "So slow! My grandmother plays faster than this!"
+    },
+    {
+      "file": "slowPlay_4.wav",
+      "text": "Speed it up! This is boring! Nobody wants to watch slow!"
+    },
+    {
+      "file": "slowPlay_5.wav",
+      "text": "Move it! You're putting me to sleep here! Low energy!"
+    },
+    {
+      "file": "slowPlay_6.wav",
+      "text": "Any day now! We're all waiting! Impatiently!"
+    },
+    {
+      "file": "slowPlay_7.wav",
+      "text": "Slow! Very slow! The slowest I've seen!"
+    },
+    {
+      "file": "slowPlay_8.wav",
+      "text": "Tick tock! The clock is judging you!"
+    },
+    {
+      "file": "slowPlay_9.wav",
+      "text": "Come on! Make a decision! Any decision!"
+    },
+    {
+      "file": "slowPlay_10.wav",
+      "text": "So slow! Even the blocks are yawning!"
+    },
+    {
+      "file": "slowPlay_11.wav",
+      "text": "Speed up! This isn't chess! It's Tetris!"
+    },
+    {
+      "file": "slowPlay_12.wav",
+      "text": "Taking your time? Too much time! Way too much!"
+    },
+    {
+      "file": "slowPlay_13.wav",
+      "text": "Slow play! That's not strategic, that's boring!"
+    },
+    {
+      "file": "slowPlay_14.wav",
+      "text": "Move! Drop something! Anything! Please!"
+    },
+    {
+      "file": "slowPlay_15.wav",
+      "text": "So slow! I could build a tower faster!"
+    },
+    {
+      "file": "slowPlay_16.wav",
+      "text": "Hurry up! The audience is leaving! All of them!"
+    },
+    {
+      "file": "slowPlay_17.wav",
+      "text": "Slow! Painfully slow! Tremendously slow!"
+    },
+    {
+      "file": "slowPlay_18.wav",
+      "text": "Come on! Time's wasting! Your time!"
+    },
+    {
+      "file": "slowPlay_19.wav",
+      "text": "Taking forever! Is this a game or a nap?"
+    },
+    {
+      "file": "slowPlay_20.wav",
+      "text": "So slow! Low energy personified!"
+    },
+    {
+      "file": "slowPlay_21.wav",
+      "text": "Speed it up! I've got things to do!"
+    },
+    {
+      "file": "slowPlay_22.wav",
+      "text": "Slow play detected! Very slow! The slowest!"
+    },
+    {
+      "file": "slowPlay_23.wav",
+      "text": "Move already! The suspense is killing nobody!"
+    },
+    {
+      "file": "slowPlay_24.wav",
+      "text": "Taking your sweet time? Too sweet! Hurry!"
+    },
+    {
+      "file": "slowPlay_25.wav",
+      "text": "So slow! Even snails are impressed!"
+    },
+    {
+      "file": "slowPlay_26.wav",
+      "text": "Come on! Make something happen! Anything!"
+    },
+    {
+      "file": "slowPlay_27.wav",
+      "text": "Slow! This is not a meditation exercise!"
+    },
+    {
+      "file": "slowPlay_28.wav",
+      "text": "Hurry up! The blocks are falling asleep!"
+    },
+    {
+      "file": "slowPlay_29.wav",
+      "text": "Taking forever! My patience is gone!"
+    },
+    {
+      "file": "slowPlay_30.wav",
+      "text": "So slow! This is painful! Very painful!"
+    }
+  ]
+}

@@ -324,13 +324,23 @@ class TetrisGame {
     const loadingStatus = document.getElementById('loading-status');
     const loadingType = document.getElementById('loading-type');
 
-    // Check if LLM is available for pre-generation
+    // Check if we have pre-generated audio from disk
+    // If yes, start immediately - no need for live pre-generation
+    const preGenStats = this.commentary.getPreGeneratedStats();
+    if (preGenStats && preGenStats.total > 0) {
+      console.log(`Starting with ${preGenStats.total} pre-generated audio files from disk`);
+      this.commentary.resetForNewGame(); // Reset usage tracking for new game
+      this.start();
+      return;
+    }
+
+    // Check if LLM is available for live pre-generation (fallback if no disk audio)
     const llmStatus = await this.commentary.getProviderStatus();
     const hasLLM = llmStatus.active !== null;
 
     if (!hasLLM) {
-      // No LLM available, start game immediately with fallback comments
-      console.log('No LLM available, using fallback comments');
+      // No LLM and no pre-generated audio, start game with text fallback
+      console.log('No LLM available and no pre-generated audio, using text fallback');
       this.start();
       return;
     }
@@ -339,26 +349,42 @@ class TetrisGame {
     if (startScreen) startScreen.style.display = 'none';
     if (loadingScreen) loadingScreen.classList.remove('hidden');
 
-    // Trump-style loading messages
-    const loadingMessages = [
+    // Trump-style loading messages for text phase
+    const textLoadingMessages = [
       "Preparing the best words, believe me!",
       "Making commentary great again!",
       "Nobody generates comments like us!",
       "Tremendous words incoming!",
-      "This will be huge, folks!",
-      "The best commentary, everyone says so!",
+    ];
+
+    // Trump-style loading messages for audio phase
+    const audioLoadingMessages = [
+      "Cloning my beautiful voice!",
+      "Recording the best sounds, folks!",
+      "Making audio great again!",
+      "Nobody has better voice cloning!",
+      "Tremendous audio generation!",
+      "The voice everyone's talking about!",
     ];
 
     let messageIndex = 0;
+    let currentPhase: 'text' | 'audio' = 'text';
     const messageInterval = setInterval(() => {
       if (loadingStatus) {
-        loadingStatus.textContent = loadingMessages[messageIndex % loadingMessages.length];
+        const messages = currentPhase === 'text' ? textLoadingMessages : audioLoadingMessages;
+        loadingStatus.textContent = messages[messageIndex % messages.length];
         messageIndex++;
       }
     }, 2000);
 
-    // Pre-generate commentary with progress updates
+    // Pre-generate commentary AND audio with progress updates
     const success = await this.commentary.pregenerateCommentary((progress) => {
+      // Update phase for loading messages
+      if (progress.phase !== currentPhase) {
+        currentPhase = progress.phase;
+        messageIndex = 0;
+      }
+
       if (loadingBar) {
         loadingBar.style.width = `${progress.percentage}%`;
       }
@@ -366,15 +392,27 @@ class TetrisGame {
         loadingProgress.textContent = `${progress.percentage}%`;
       }
       if (loadingType && progress.currentType) {
-        loadingType.textContent = `Generating: ${progress.currentType}`;
+        const phaseLabel = progress.phase === 'text' ? 'Writing' : 'Recording';
+        loadingType.textContent = `${phaseLabel}: ${progress.currentType}`;
+      } else if (loadingType && progress.percentage === 100) {
+        loadingType.textContent = 'All commentary ready!';
       }
     });
 
     clearInterval(messageInterval);
 
     if (success) {
-      if (loadingStatus) loadingStatus.textContent = "Commentary ready! Starting game...";
-      if (loadingType) loadingType.textContent = "Let's make Tetris great again!";
+      const hasAudio = this.commentary.hasCachedAudio();
+      if (loadingStatus) {
+        loadingStatus.textContent = hasAudio
+          ? "Commentary & voice ready! Starting game..."
+          : "Commentary ready! Starting game...";
+      }
+      if (loadingType) {
+        loadingType.textContent = hasAudio
+          ? "Voice cloning complete! Let's make Tetris great again!"
+          : "Let's make Tetris great again!";
+      }
     } else {
       if (loadingStatus) loadingStatus.textContent = "Using fallback comments. Sad!";
     }

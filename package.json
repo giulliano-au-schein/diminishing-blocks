@@ -1,5 +1,5 @@
 {
-  "name": "tetris-game",
+  "name": "trumtris",
   "version": "1.0.0",
   "description": "Classic Tetris game built with TypeScript and Canvas",
   "type": "module",
@@ -11,7 +11,13 @@
     "test:run": "vitest run",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
-    "test:all": "vitest run && playwright test"
+    "test:all": "vitest run && playwright test",
+    "docker:setup": "./docker-setup.sh",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
+    "docker:logs": "docker compose logs -f",
+    "docker:build": "docker compose build",
+    "docker:prod": "docker compose --profile production up -d"
   },
   "devDependencies": {
     "@playwright/test": "^1.57.0",

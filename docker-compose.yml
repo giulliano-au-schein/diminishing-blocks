@@ -1,0 +1,82 @@
+version: '3.8'
+
+services:
+  # Tetris Game with AI Commentary
+  tetris:
+    build:
+      context: .
+      target: development
+    ports:
+      - "5173:5173"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - VITE_OLLAMA_URL=http://localhost:11434
+      - VITE_CHATTERBOX_URL=http://localhost:8000
+    depends_on:
+      - ollama
+      - chatterbox
+    networks:
+      - tetris-network
+
+  # Ollama LLM Server for AI Commentary Generation
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-models:/root/.ollama
+    environment:
+      - OLLAMA_HOST=0.0.0.0
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:11434/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - tetris-network
+
+  # Chatterbox TTS Server for Voice Cloning
+  # NOTE: The default image requires NVIDIA GPU. For Apple Silicon/CPU,
+  # run Chatterbox locally instead: https://github.com/devnen/Chatterbox-TTS-Server
+  chatterbox:
+    image: bhimrazy/chatterbox-tts:v0.1.0
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./src/audio:/app/audio:ro
+    environment:
+      - DEVICE=cpu
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/docs"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - tetris-network
+    profiles:
+      - gpu  # Only start with: docker compose --profile gpu up
+
+  # Production build (nginx)
+  tetris-prod:
+    build:
+      context: .
+      target: production
+    ports:
+      - "8080:80"
+    depends_on:
+      - ollama
+      - chatterbox
+    networks:
+      - tetris-network
+    profiles:
+      - production
+
+volumes:
+  ollama-models:
+    driver: local
+
+networks:
+  tetris-network:
+    driver: bridge
