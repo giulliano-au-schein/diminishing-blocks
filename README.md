@@ -1,34 +1,37 @@
-# 🎮 Tetris with AI Trash-Talk Commentary
+# 🎮 Trumtris — Tetris with Trump-Style Voice Commentary
 
-A browser-based Tetris game that roasts your gameplay in real-time using AI-powered snarky voice commentary.
+A browser-based Tetris game featuring **330 pre-generated Trump-style voice-cloned audio clips** that comment on your gameplay in real-time.
 
-> *"One line? That's it?"* — Your AI Commentator
+> *"TETRIS! The best word! Beautiful! Nobody says Tetris like me!"* — Your Commentator
 
 ---
 
 ## Features
 
 - **Classic Tetris Gameplay** — SRS rotation, 7-bag randomizer, ghost piece, hold queue
-- **AI Commentary** — Snarky real-time comments powered by LLM (local or cloud)
-- **Voice Output** — Text-to-speech delivers the trash-talk aloud
-- **Procedural Audio** — All sound effects generated with Web Audio API
+- **Trump-Style Commentary** — 330 pre-generated voice-cloned audio clips
+- **Zero Latency Audio** — Pre-generated WAV files play instantly on game events
+- **Voice Cloning** — Audio generated with Chatterbox TTS from reference voice
+- **Procedural Sound Effects** — All game sounds generated with Web Audio API
 - **Modern Stack** — TypeScript, Vite, HTML5 Canvas
 
-### AI Provider Support
+### Commentary Coverage
 
-| Provider | Type | Model | Setup |
-|----------|------|-------|-------|
-| **Ollama** | Local | Qwen2.5 | Free, private, requires install |
-| **Anthropic** | Cloud | Claude Haiku | API key required |
+| Event Type | Audio Clips | Example |
+|------------|-------------|---------|
+| Single line | 30 | *"One line? Sad! I clear four lines, always."* |
+| Double | 30 | *"Two lines cleared. Getting there. Maybe."* |
+| Triple | 30 | *"Three lines! Now we're talking bigly!"* |
+| Tetris | 30 | *"TETRIS! The best word! Beautiful!"* |
+| Hard Drop | 30 | *"Boom! Hard drop! That's how winners play!"* |
+| Hold | 30 | *"Holding? Strategic! Very strategic!"* |
+| Level Up | 30 | *"Level up! We're winning so much!"* |
+| Near Death | 30 | *"Getting dangerous! I love danger!"* |
+| Game Over | 30 | *"Game over? Must be fake news!"* |
+| Combo | 30 | *"Combo! Nobody does combos like me!"* |
+| Slow Play | 30 | *"So slow! This is painful! Very painful!"* |
 
-### Voice Provider Support
-
-| Provider | Type | Feature | Setup |
-|----------|------|---------|-------|
-| **Chatterbox** | Local | Voice Cloning | Clones voice from `src/audio/voice.mp3` |
-| **Web Speech** | Browser | Standard TTS | No setup required |
-
-The game auto-detects available providers and falls back gracefully.
+**Total: 330 voice-cloned audio files (~86MB)**
 
 ---
 
@@ -38,38 +41,11 @@ The game auto-detects available providers and falls back gracefully.
 # Install dependencies
 npm install
 
-# Start dev server (http://localhost:3000)
+# Start dev server (http://localhost:5173)
 npm run dev
 ```
 
-### Optional: Local AI Setup
-
-```bash
-# Install Ollama (macOS)
-brew install ollama
-
-# Pull the model and run
-ollama pull qwen2.5
-ollama serve
-```
-
-### Optional: Voice Cloning with Chatterbox
-
-For custom voice commentary using voice cloning:
-
-```bash
-# Clone and install Chatterbox TTS Server
-git clone https://github.com/devnen/Chatterbox-TTS-Server.git
-cd Chatterbox-TTS-Server
-pip install -r requirements.txt
-
-# Start the server (runs on port 8000)
-python server.py
-```
-
-The game will use `src/audio/voice.mp3` as the reference audio for voice cloning. Replace this file with any voice sample you want to clone.
-
-The game will automatically detect both Ollama (for LLM) and Chatterbox (for TTS) and use them for commentary.
+The game comes with all 330 pre-generated audio files ready to play. No additional setup required!
 
 ---
 
@@ -87,17 +63,55 @@ The game will automatically detect both Ollama (for LLM) and Chatterbox (for TTS
 
 ---
 
-## Commentary Examples
+## Generating New Audio (Optional)
 
-The AI commentator has opinions about your gameplay:
+Want to generate your own voice-cloned commentary? Use the included Python script:
 
-| Event | Example Commentary |
-|-------|-------------------|
-| Single line | *"Wow, a single. Revolutionary."* |
-| Tetris | *"A Tetris! Finally, some competence!"* |
-| Hard drop | *"SLAM! Aggressive. I like it."* |
-| Near death | *"I can smell the panic from here."* |
-| Game over | *"You died as you lived: poorly."* |
+### Prerequisites
+
+```bash
+# Install Python 3.10 (required for Chatterbox compatibility)
+brew install pyenv
+pyenv install 3.10.14
+
+# Create virtual environment
+~/.pyenv/versions/3.10.14/bin/python -m venv .venv
+source .venv/bin/activate
+
+# Install Chatterbox TTS
+pip install chatterbox-tts
+```
+
+### Generate Audio
+
+```bash
+# Activate virtual environment
+source .venv/bin/activate
+
+# Generate all 330 audio files (uses MPS on Apple Silicon)
+python scripts/generate_commentary.py
+```
+
+The script:
+- Generates 30 audio clips per event type (11 types)
+- Uses `src/audio/voice.mp3` as the voice reference for cloning
+- Saves WAV files to `src/audio/commentary/`
+- Creates `manifest.json` for the game to load
+- Skips existing files (resumable)
+
+---
+
+## Docker Setup (Optional)
+
+For running Ollama (LLM) and other services:
+
+```bash
+# Start services
+docker-compose up -d
+
+# Check status
+docker-compose ps
+```
 
 ---
 
@@ -105,24 +119,31 @@ The AI commentator has opinions about your gameplay:
 
 ```
 src/
-├── main.ts              # Game orchestrator
-├── core/                # Game logic (engine, board, pieces, scoring)
-├── render/              # Canvas rendering
-├── input/               # Keyboard handling with DAS
-├── audio/               # Procedural sound synthesis
-└── commentary/          # LLM integration + TTS
+├── main.ts                    # Game orchestrator
+├── core/                      # Game logic (engine, board, pieces, scoring)
+├── render/                    # Canvas rendering
+├── input/                     # Keyboard handling with DAS
+├── audio/
+│   ├── voice.mp3              # Voice reference for cloning
+│   └── commentary/            # 330 pre-generated WAV files + manifest.json
+└── commentary/
+    ├── CommentaryManager.ts   # Coordinates playback
+    ├── CommentaryEngine.ts    # Selects audio from pool
+    └── PreGeneratedAudio.ts   # Manages audio pool with usage tracking
+
+scripts/
+└── generate_commentary.py     # Audio generation script
 ```
 
 ---
 
 ## Architecture Highlights
 
-This codebase demonstrates several clean architecture patterns:
-
-- **Event-Driven Design** — Game engine emits typed events, subscribers react independently
-- **Provider Abstraction** — LLM providers behind common interface with auto-fallback
-- **Separation of Concerns** — Core game logic has zero I/O dependencies
-- **DAS Implementation** — Professional-grade input handling (170ms delay, 50ms ARR)
+- **Pre-Generated Audio Pool** — 330 WAV files loaded at startup, tracked as used/unused
+- **Auto-Reset Pool** — When all 30 clips for an event type are used, pool resets automatically
+- **Event-Driven Design** — Game engine emits typed events, audio plays in response
+- **Zero Latency** — Pre-generated audio plays instantly (no TTS generation delay)
+- **Voice Cloning** — Chatterbox TTS with MPS acceleration on Apple Silicon
 
 See [DOCUMENTATION.md](./DOCUMENTATION.md) for the full technical deep-dive.
 
@@ -144,18 +165,9 @@ npm run test:all   # Run all tests
 
 ## Testing
 
-The project has comprehensive test coverage with both unit and E2E tests.
-
 ### Unit Tests (Vitest)
 
 133 tests covering core game logic:
-
-| Module | Tests | Coverage |
-|--------|-------|----------|
-| `Scorer` | 23 | Scoring, combos, levels, drop intervals |
-| `Tetromino` | 30 | Shapes, rotation, wall kicks, 7-bag randomizer |
-| `Board` | 32 | Grid, collision, line clearing, game over |
-| `GameEngine` | 48 | State machine, movement, controls, events |
 
 ```bash
 npm run test       # Watch mode
@@ -166,35 +178,10 @@ npm run test:run   # Single run
 
 26 tests covering user flows:
 
-- **Start Screen** — Title, buttons, provider status
-- **Configuration** — LLM settings, TTS settings, localStorage persistence
-- **Game Controls** — Arrow keys, WASD, rotation, hold, pause
-- **Game Flow** — Start, play, game over, restart
-- **Responsive Design** — Mobile and tablet viewports
-
 ```bash
 npm run test:e2e      # Run E2E tests
 npm run test:e2e:ui   # Interactive UI mode
 ```
-
----
-
-## Configuration
-
-Commentary settings are saved in localStorage and configurable via the start screen:
-
-**LLM Providers (Commentary Generation):**
-- **Provider Selection** — Auto / Ollama / Anthropic
-- **Ollama Endpoint** — Custom server URL
-- **Anthropic API Key** — For cloud fallback
-
-**Voice Providers (Text-to-Speech):**
-- **TTS Provider** — Auto / Chatterbox / Web Speech
-- **Chatterbox URL** — Local server URL (default: `http://localhost:8000`)
-- **Voice Reference** — Uses `src/audio/voice.mp3` for cloning
-
-**General:**
-- **Voice Toggle** — Enable/disable TTS
 
 ---
 
@@ -204,8 +191,7 @@ Commentary settings are saved in localStorage and configurable via the start scr
 - **Vite** — Fast dev server and bundler
 - **HTML5 Canvas** — Hardware-accelerated rendering
 - **Web Audio API** — Procedural sound generation
-- **Web Speech API** — Text-to-speech output
-- **Ollama / Anthropic** — LLM commentary generation
+- **Chatterbox TTS** — Voice cloning for audio generation
 - **Vitest** — Unit testing with jsdom
 - **Playwright** — E2E browser testing
 
@@ -217,4 +203,4 @@ MIT
 
 ---
 
-*Built with TypeScript, Canvas, and a questionable sense of humor.*
+*Built with TypeScript, Canvas, and tremendous energy. Believe me.*
