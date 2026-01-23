@@ -6,6 +6,15 @@ A browser-based Tetris game featuring **330 pre-generated Trump-style voice-clon
 
 ---
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/start-screen.png" alt="Start Screen" width="400">
+  <img src="docs/screenshots/gameplay.png" alt="Gameplay" width="400">
+</p>
+
+---
+
 ## Features
 
 - **Classic Tetris Gameplay** — SRS rotation, 7-bag randomizer, ghost piece, hold queue
